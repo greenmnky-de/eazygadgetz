@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07070B">
 <title>Blink 'n' Bass: Mini-Speaker mit RGB-Licht und Magnet</title>
-<meta name="description" content="Blink 'n' Bass: Bluetooth-Mini-Speaker mit sattem Bass, RGB-Licht und Magnet. Zwei koppeln für echtes Stereo. 2er-Set für 39,54 €, also 19,77 € pro Speaker.">
+<meta name="description" content="Blink 'n' Bass: Bluetooth-Mini-Speaker mit sattem Bass, RGB-Licht und Magnet. Zwei koppeln für echtes Stereo. 2er-Set 39,54 € statt 59,90 €.">
 <meta property="og:title" content="Blink 'n' Bass: Kleiner Speaker. Großer Vibe.">
-<meta property="og:description" content="Bass, RGB-Licht und Magnet. Im Doppelpack echtes Stereo: 2er-Set für 39,54 €.">
+<meta property="og:description" content="Bass, RGB-Licht und Magnet. Im Doppelpack echtes Stereo: 2er-Set 39,54 € statt 59,90 €.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://eazygadgetz.de/blink-n-bass/">
 <meta property="og:image" content="https://eazygadgetz.de/blink-n-bass/img/og-dhdl.webp">
@@ -158,7 +158,8 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(7,7,11,.74);backdro
 .pack .pt b{font-size:16.5px;font-weight:700}
 .pack .pt small{color:var(--soft);font-size:13.5px}
 .pack .pp{display:grid;justify-items:end;gap:3px;line-height:1.1;font-variant-numeric:tabular-nums}
-.pack .pp .ein{color:var(--dim);font-size:13px}
+.pack .was{display:flex;align-items:center;gap:7px}
+.pack .pp s{color:var(--dim);font-size:14px}
 .pack .pp strong{font-size:25px;font-weight:800;letter-spacing:-.02em}
 .pack .badge{position:absolute;top:-11px;left:14px;padding:3px 9px;border-radius:999px;font-family:var(--mono);font-size:11.5px;line-height:1.4;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:var(--neon);color:var(--neon-ink)}
 .pack .off{padding:2px 7px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;line-height:1.4}
@@ -249,6 +250,7 @@ section{padding:92px 0;position:relative}
 .link::after{content:"TWS";position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
 .setline{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;font-variant-numeric:tabular-nums}
 .setline span{color:var(--soft)}
+.setline s{color:var(--dim)}
 .setline strong{font-size:30px;font-weight:850;letter-spacing:-.02em}
 .setline em{font-style:normal;font-weight:700;font-size:13px;background:var(--pink);color:#fff;padding:3px 9px;border-radius:999px;align-self:center}
 
@@ -362,6 +364,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   .pack .pp strong{font-size:22px}
   .pack label{padding:16px 13px 14px;gap:4px 11px}
 }
+@media (max-width:379px){
+  .pack label{grid-template-columns:22px minmax(0,1fr);align-items:start}
+  .pack .radio{margin-top:1px}
+  .pack .pp{grid-column:2;justify-items:start;margin-top:4px}
+}
 @media (max-width:350px){
   .logo{font-size:16px}
   .site .btn.small{padding:0 12px;font-size:13.5px}
@@ -375,7 +382,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 </head>
 <body>
 
-<p class="bar mono" id="topbar">2er-Set: <b><span data-p="unit-2">19,77&nbsp;€</span></b> pro Speaker · Versand mit DHL aus Deutschland</p>
+<p class="bar mono" id="topbar"><b>−34&nbsp;%</b> im 2er-Set · <b>−20&nbsp;%</b> auf einen · Rabatt automatisch an der Kasse</p>
 
 <header class="site">
   <div class="wrap">
@@ -404,7 +411,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   <span class="blob b2" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hero-head">
-      <p class="deal"><span class="dot" aria-hidden="true"></span><span>Doppelpack: <span data-p="unit-2">19,77&nbsp;€</span> pro Speaker</span></p>
+      <p class="deal"><span class="dot" aria-hidden="true"></span><span>Doppelpack −34&nbsp;%</span></p>
       <h1 id="h1"><span class="ln"><span>Kleiner Speaker.</span></span><span class="ln"><span class="rgbtext">Großer Vibe.</span></span></h1>
     </div>
 
@@ -444,7 +451,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
               <span class="badge">Meistgewählt</span>
               <span class="radio" aria-hidden="true"></span>
               <span class="pt"><b>2er-Set · Echtes Stereo</b><small><span data-p="unit-2">19,77&nbsp;€</span> pro Speaker</small></span>
-              <span class="pp"><span class="off" data-p="pct-2">−17&nbsp;%</span><strong data-p="total-2">39,54&nbsp;€</strong><span class="ein">einzeln <span data-p="single-2">47,92&nbsp;€</span></span></span>
+              <span class="pp"><span class="was"><span class="off">−34&nbsp;%</span><s data-p="was-2">59,90&nbsp;€</s></span><strong data-p="total-2">39,54&nbsp;€</strong></span>
             </label>
           </div>
           <div class="pack">
@@ -452,7 +459,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
             <label for="p1">
               <span class="radio" aria-hidden="true"></span>
               <span class="pt"><b>1 Speaker</b><small>Perfekt zum Wichteln</small></span>
-              <span class="pp"><strong data-p="total-1">23,96&nbsp;€</strong></span>
+              <span class="pp"><span class="was"><span class="off">−20&nbsp;%</span><s data-p="was-1">29,95&nbsp;€</s></span><strong data-p="total-1">23,96&nbsp;€</strong></span>
             </label>
           </div>
         </fieldset>
@@ -464,12 +471,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <ul class="perks">
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Set-Preis gilt automatisch an der Kasse, kein Code nötig</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Rabatt wird an der Kasse automatisch abgezogen, kein Code nötig</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Auf Lager, in 1–3 Tagen bei dir</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span id="shipLine">Versand mit DHL für 3,30&nbsp;€, ab 50&nbsp;€ kostenlos</span></li>
           </ul>
           <div class="pay" aria-label="Zahlungsarten"><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span><span>Klarna</span><span>Kreditkarte</span></div>
-          <p class="fine">Alle Preise inkl. MwSt. Weiter zur sicheren Kasse von GREENMNKY.</p>
+          <p class="fine">Alle Preise inkl. MwSt. Statt-Preis: 29,95&nbsp;€ pro Stück vor der Aktion. Weiter zur sicheren Kasse von GREENMNKY.</p>
         </div>
       </form>
     </div>
@@ -480,7 +487,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Versand mit DHL aus Deutschland</li>
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4.5 9.5 9 5"/><path d="M4.5 9.5H14a5.5 5.5 0 010 11h-3"/></svg>14 Tage Widerrufsrecht</li>
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><path d="M8.5 21.5h7M9 3l3 3.5L15 3"/></svg>Bekannt aus DHDL</li>
-      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5h8.5L21 13l-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg>Kein Code nötig</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5h8.5L21 13l-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg>Rabatt automatisch, ohne Code</li>
     </ul>
   </div>
 </section>
@@ -558,7 +565,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       <p class="kicker">Stereo</p>
       <h2 id="h-st">Einer macht Stimmung. Zwei machen <span class="rgbtext">Bühne.</span></h2>
       <p class="txt">Verbinde zwei Blink ’n’ Bass per TWS und du hörst echtes Stereo: links, rechts, mittendrin. Darum holen sich die meisten direkt das Doppelpack.</p>
-      <p class="setline"><span>2er-Set</span><strong data-p="total-2">39,54&nbsp;€</strong><em>du sparst <span data-p="save-2">8,38&nbsp;€</span></em></p>
+      <p class="setline"><span>2er-Set</span><s data-p="was-2">59,90&nbsp;€</s><strong data-p="total-2">39,54&nbsp;€</strong><em>−34&nbsp;%</em></p>
       <div><a class="btn buy" data-href="2" href="https://greenmnky.de/cart/54211857154316:2?utm_source=eazygadgetz&amp;utm_medium=landingpage&amp;utm_campaign=blink-n-bass">Doppelpack sichern
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
@@ -620,7 +627,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       <h2 id="h-faq">Kurz beantwortet.</h2>
     </div>
     <div class="faq">
-      <details><summary>Brauche ich einen Rabattcode?</summary><p>Nein. Die Preise auf dieser Seite gelten automatisch an der Kasse von GREENMNKY, auch der Set-Preis von <span data-p="total-2">39,54&nbsp;€</span> für zwei Speaker.</p></details>
+      <details><summary>Kommt der Rabatt automatisch?</summary><p>Ja. Die −20&nbsp;% auf einen Speaker und die −34&nbsp;% im 2er-Set zieht die Kasse von GREENMNKY automatisch ab. Du brauchst keinen Code.</p></details>
       <details><summary>Wie lange hält der Akku?</summary><p>Der 600-mAh-Akku liefert bis zu 8 Stunden Musik. Geladen wird über USB-C, das Kabel ist dabei.</p></details>
       <details><summary>Wie verbinde ich zwei Speaker für Stereo?</summary><p>Schalte beide Blink ’n’ Bass ein und aktiviere die TWS-Kopplung. Die Speaker verbinden sich miteinander und spielen als Stereo-Paar mit linkem und rechtem Kanal.</p></details>
       <details><summary>Woran haftet der Magnet?</summary><p>Der eingebaute Magnet haftet an Metall, zum Beispiel an Kühlschrank, Regal oder Werkbank. Mit dem Magnetic Ring aus der Packung befestigst du ihn auch an Stellen ohne Metall.</p></details>
@@ -635,7 +642,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 <section class="final" aria-labelledby="h-final">
   <div class="wrap">
     <h2 id="h-final" class="rv">Musik an.<br>Licht an.<br><span class="rgbtext">Stimmung an.</span></h2>
-    <p class="rv">Zwei für echtes Stereo oder einer für den Einstieg. Der Set-Preis gilt automatisch an der Kasse, ohne Code.</p>
+    <p class="rv">Zwei für echtes Stereo oder einer für den Einstieg. Der Rabatt wird an der Kasse automatisch abgezogen.</p>
     <div class="final-btns rv">
       <a class="btn buy" data-href="2" href="https://greenmnky.de/cart/54211857154316:2?utm_source=eazygadgetz&amp;utm_medium=landingpage&amp;utm_campaign=blink-n-bass"><span>2er-Set · <span data-p="total-2">39,54&nbsp;€</span></span>
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -709,14 +716,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   /* Shopify rechnet den Prozent-Rabatt pro Stück und rundet auf den Cent */
   function unit(q){var off=CFG.OFF[q]||0;return Math.round((CFG.PRICE-Math.round(CFG.PRICE*off*100)/100)*100)/100}
   function total(q){return Math.round(unit(q)*q*100)/100}
-  function single(q){return Math.round(total(1)*q*100)/100}                 /* q Stück einzeln gekauft */
-  function save(q){return Math.round((single(q)-total(q))*100)/100}
+  function was(q){return Math.round(CFG.PRICE*q*100)/100}                   /* Statt-Preis = 29,95 € pro Stück */
   function url(q){return "https://greenmnky.de/cart/"+CFG.VARIANT+":"+q+"?"+UTM}
 
   all("[data-p]").forEach(function(el){
     var k=el.getAttribute("data-p").split("-"),q=+k[1];
-    var v=k[0];
-    el.textContent=v==="pct"?"\u2212"+Math.floor((1-total(q)/single(q))*100)+"\u00a0%":eur(v==="total"?total(q):v==="single"?single(q):v==="save"?save(q):unit(q));
+    el.textContent=eur(k[0]==="total"?total(q):k[0]==="was"?was(q):unit(q));
   });
   all("[data-href]").forEach(function(a){a.href=url(+a.getAttribute("data-href"))});
 
