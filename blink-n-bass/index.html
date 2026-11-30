@@ -857,7 +857,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
         io.unobserve(e.target);
       });
     },{rootMargin:"0px 0px -8% 0px",threshold:.12});
-    all(".cnt").forEach(function(c){c.textContent=(0).toFixed(+(c.getAttribute("data-dec")||0))});
+    /* Zahlen bleiben im HTML stehen (für Google und ohne JS) und zählen erst beim Einblenden ab 0 hoch */
     all(".rv").forEach(function(el){io.observe(el)});
   }
 
