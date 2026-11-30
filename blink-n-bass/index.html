@@ -139,15 +139,6 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(7,7,11,.74);backdro
 .flt{animation:float 6s ease-in-out infinite}
 .beat{animation:bump 1s cubic-bezier(.3,.7,.4,1) infinite}
 .spk img{width:100%;animation:hue 11s linear infinite;transition:filter .6s ease}
-.stage[data-mode="fix"] .glow,.stage[data-mode="fix"] .rings,.stage[data-mode="fix"] .floor,.stage[data-mode="fix"] .spk img{animation:none;filter:hue-rotate(var(--fix,0deg))}
-.lights{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:4px}
-.lights p{width:100%;text-align:center;color:var(--dim);font-size:13px;margin-bottom:2px}
-.lights p b{color:var(--text);font-weight:500}
-.lights button{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid transparent;background:var(--bg3);display:grid;place-items:center;cursor:pointer;transition:border-color .2s ease,transform .2s ease}
-.lights button:hover{transform:translateY(-2px)}
-.lights button i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c)}
-.lights button.party i{background:conic-gradient(#33B5FF,#8A5CFF,#FF4FD8,#FF8A3D,#3BFF73,#33B5FF);box-shadow:0 0 16px rgba(160,110,255,.8);animation:spin 3s linear infinite}
-.lights button[aria-pressed="true"]{border-color:#fff}
 
 /* kaufen */
 .offer{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:var(--radius);padding:20px 18px 18px;display:grid;gap:16px;animation:fadeup .9s var(--ease) .42s both}
@@ -218,19 +209,6 @@ section{padding:92px 0;position:relative}
 .tile .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--neon)}
 .tile b{font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .tile span{color:var(--soft);font-size:14.5px;line-height:1.45}
-
-/* licht */
-.light{overflow:hidden;isolation:isolate}
-.light::before{content:"";position:absolute;z-index:-1;left:50%;top:58%;width:900px;height:620px;margin:-310px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,var(--amb,rgba(138,92,255,.22)),transparent);transition:background .6s ease}
-.lc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.lc{position:relative;margin:0;padding:26px 14px 18px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);display:grid;justify-items:center;gap:14px;overflow:hidden;isolation:isolate;transition:transform .4s var(--ease),border-color .3s ease}
-.lc::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--c),transparent 70%);opacity:.38;transition:opacity .4s ease}
-.lc:hover{transform:translateY(-6px);border-color:var(--line2)}
-.lc:hover::before{opacity:.7}
-.lc img{width:min(100%,220px);filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
-.lc figcaption{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
-.lc figcaption i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.note{margin-top:22px;color:var(--dim);font-size:14px}
 
 /* bass */
 .eqbig{display:flex;align-items:flex-end;gap:4px;height:130px;margin:0 0 30px}
@@ -353,7 +331,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media (min-width:640px){
   .trust ul{grid-template-columns:repeat(4,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .lc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile{grid-template-columns:1fr;align-items:stretch}
   .tile .ph{aspect-ratio:960/820;height:auto}
@@ -375,7 +352,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   .split.rev .txt-col{order:2}
   .sticky{display:none}
 }
-@media (max-width:959px){ .nav{display:none} .site .btn{margin-left:auto} .stage{width:min(100%,470px)} }
+@media (max-width:959px){ .nav{display:none} .site .btn{margin-left:auto} .stage{width:min(100%,470px)} .stage-wrap{margin-bottom:-6%} }
 @media (max-width:639px){ .spec-list div{grid-template-columns:104px minmax(0,1fr);gap:12px} }
 @media (max-width:560px){ .seller{display:none} }
 @media (max-width:420px){
@@ -413,7 +390,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     <nav class="nav" aria-label="Seitenbereiche">
       <a href="/">Alle Gadgets</a>
       <a href="#sound">Sound</a>
-      <a href="#licht">Licht</a>
       <a href="#magnet">Magnet</a>
       <a href="#stereo">Stereo</a>
       <a href="#faq">Fragen</a>
@@ -434,21 +410,13 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
     <div class="hero-stage">
       <div class="stage-wrap">
-        <div class="stage" id="stage" data-mode="party">
+        <div class="stage" id="stage">
           <div class="glow" aria-hidden="true"></div>
           <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="floor" aria-hidden="true"></div>
           <div class="spk"><div class="flt"><div class="beat">
             <img src="img/speaker-blue.webp" width="442" height="408" alt="Blink ’n’ Bass mit leuchtendem RGB-Licht" fetchpriority="high">
           </div></div></div>
-        </div>
-        <div class="lights" role="group" aria-label="Lichtfarben ansehen">
-          <p>Lichtfarbe: <b id="lightName">Party-Modus</b></p>
-          <button type="button" class="party" data-h="party" data-name="Party-Modus" aria-pressed="true" aria-label="Party-Modus"><i></i></button>
-          <button type="button" data-h="0" data-name="Blau" aria-pressed="false" aria-label="Blau" style="--c:#3D8BFF"><i></i></button>
-          <button type="button" data-h="40" data-name="Lila" aria-pressed="false" aria-label="Lila" style="--c:#8F5BFF"><i></i></button>
-          <button type="button" data-h="82" data-name="Pink" aria-pressed="false" aria-label="Pink" style="--c:#FF4FD8"><i></i></button>
-          <button type="button" data-h="162" data-name="Orange" aria-pressed="false" aria-label="Orange" style="--c:#FF8A3D"><i></i></button>
         </div>
       </div>
     </div>
@@ -543,22 +511,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
         <figcaption><span class="n">03 · MINI</span><b>Passt in jede Jackentasche</b><span>Klein, rund, leicht. Immer dabei: Park, See, Balkon oder Schreibtisch.</span></figcaption></figure>
       <figure class="tile rv" style="--d:.24s"><div class="ph"><img src="img/tile-pair.webp" width="960" height="820" alt="Zwei Blink ’n’ Bass als Bühne mit zwei Tänzern, Schriftzug PAIR" loading="lazy" decoding="async"></div>
         <figcaption><span class="n">04 · PAIR</span><b>Zwei koppeln, echtes Stereo</b><span>Per TWS spielen zwei Speaker links und rechts. Bühne statt Handy-Sound.</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="licht" class="light" aria-labelledby="h-light" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="kicker">Licht</p>
-      <h2 id="h-light">Licht an. <span class="rgbtext">Stimmung an.</span></h2>
-      <p>Pulsierendes RGB-Licht bringt Party-Vibes, auch wenn die Party nur auf dem Balkon steigt. Das sind echte Produktfotos:</p>
-    </div>
-    <div class="lc-grid">
-      <figure class="lc rv" style="--c:#2F7BFF"><img src="img/speaker-blue.webp" width="442" height="408" alt="Blink ’n’ Bass leuchtet blau" loading="lazy" decoding="async"><figcaption><i></i>Blau</figcaption></figure>
-      <figure class="lc rv" style="--c:#8A4DFF;--d:.08s"><img src="img/speaker-purple.webp" width="263" height="243" alt="Blink ’n’ Bass leuchtet lila" loading="lazy" decoding="async"><figcaption><i></i>Lila</figcaption></figure>
-      <figure class="lc rv" style="--c:#FF3FD0;--d:.16s"><img src="img/speaker-pink.webp" width="271" height="251" alt="Blink ’n’ Bass leuchtet pink" loading="lazy" decoding="async"><figcaption><i></i>Pink</figcaption></figure>
-      <figure class="lc rv" style="--c:#FF7A1A;--d:.24s"><img src="img/speaker-orange.webp" width="265" height="245" alt="Blink ’n’ Bass leuchtet orange" loading="lazy" decoding="async"><figcaption><i></i>Orange</figcaption></figure>
     </div>
   </div>
 </section>
@@ -798,17 +750,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     var iv=setInterval(tick,1000);tick();
   })();
 
-  /* Lichtfarben im Hero */
   var stage=$("stage");
-  all(".lights button").forEach(function(b){
-    b.addEventListener("click",function(){
-      var h=b.getAttribute("data-h");
-      all(".lights button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
-      if(h==="party"){stage.setAttribute("data-mode","party")}
-      else{stage.style.setProperty("--fix",h+"deg");stage.setAttribute("data-mode","fix")}
-      $("lightName").textContent=b.getAttribute("data-name");
-    });
-  });
 
   /* Equalizer */
   var eq=$("eqbig");
@@ -834,11 +776,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       if(!raf)raf=requestAnimationFrame(function(){raf=0;stage.style.transform="rotateY("+(px*14).toFixed(2)+"deg) rotateX("+(-py*10).toFixed(2)+"deg)"});
     });
     hero.addEventListener("pointerleave",function(){stage.style.transform=""});
-    /* Licht-Sektion: Umgebungslicht in der Farbe der Karte */
-    var light=document.querySelector(".light");
-    all(".lc").forEach(function(c){
-      c.addEventListener("pointerenter",function(){light.style.setProperty("--amb",getComputedStyle(c).getPropertyValue("--c").trim()+"44")});
-    });
   }
 
   /* Zahlen zählen hoch, Sektionen blenden ein */
