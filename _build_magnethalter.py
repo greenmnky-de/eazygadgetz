@@ -1,20 +1,22 @@
-"""Baut die eigenständige Landingpage für den magnetischen Handyhalter mit Saugnapf (/magnethalter/).
+"""Baut die eigenständige Landingpage für den klappbaren Magnet-Handyhalter mit Saugbasis (/magnethalter/).
 Eigener Look (Leinen/Koralle, Inter Display), unabhängig vom GREENMNKY-Grün der anderen Seiten.
-Produkt: DEVIA, Shopify-Variante 54777969803532, 19,95 €. Angebot: 2 Halter 5 € günstiger (34,90 €),
-automatischer Rabatt „Magnethalter: 2 Stück 5 € günstiger“ (DiscountAutomaticNode/2579309461772).
-Bilder: generiert mit den Hersteller-Renderings als Vorlage (img/m-*.webp)."""
+Produkt (seit 30.11.2026): DEVIA, „Magnetischer Handyhalter klappbar & drehbar mit Saugbasis, Schwarz“,
+Shopify-Variante 54758868877580, SKU 120ES0910001, EAN 6942297129399, 37,45 €. Angebot: 2 Halter = 74,90 €,
+damit über 50 € und versandkostenfrei (kein Rabatt). Vorher stand hier der falsche Halter (Variante 54777969803532).
+Bilder: generiert mit dem Shopify-Produktfoto und den DEVIA-Renderings als Vorlage (img/h2-*.webp);
+Startseiten-Karte h2-card.webp = echtes Produktfoto freigestellt."""
 import json
 import pathlib
 import re
 
 R = pathlib.Path(__file__).parent
-VAR = "54777969803532"
+VAR = "54758868877580"
 B = "https://eazygadgetz.de/magnethalter/"
 UTM = "utm_source=eazygadgetz&amp;utm_medium=landingpage&amp;utm_campaign=magnethalter"
 URL1 = f"https://greenmnky.de/cart/{VAR}:1?{UTM}"
 
-OPTS = ('{"1":{items:"' + VAR + ':1",total:19.95,label:"1 Halter",sub:"inkl. MwSt., zzgl. 3,30 € Versand"},'
-        '"2":{items:"' + VAR + ':2",total:34.90,was:39.90,label:"2 Halter",sub:"inkl. MwSt., zzgl. 3,30 € Versand · du sparst 5 €"}}')
+OPTS = ('{"1":{items:"' + VAR + ':1",total:37.45,label:"1 Halter",sub:"inkl. MwSt., zzgl. 3,30 € Versand"},'
+        '"2":{items:"' + VAR + ':2",total:74.90,label:"2 Halter",sub:"inkl. MwSt. · versandkostenfrei"}}')
 
 ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
@@ -27,6 +29,7 @@ I_MAG = ic('<path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/>')
 I_TURN = ic('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>')
 I_DROP = ic('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>')
 I_JOINT = ic('<circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>')
+I_FOLD = ic('<ellipse cx="12" cy="17.5" rx="8" ry="3"/><path d="M4 17.5v-2M20 17.5v-2M12 3v9M8.5 8.5L12 12l3.5-3.5"/>')
 I_PHONE = ic('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>')
 
 CSS = """
@@ -125,8 +128,8 @@ legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
 .seller{font-size:12.5px;color:var(--muted);margin-top:10px}
 /* strip */
 .strip{padding:0 0 10px}
-.strip ul{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
-.strip li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px;line-height:1.3}
+.strip ul{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.strip li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px;line-height:1.3;min-width:0;hyphens:auto;overflow-wrap:break-word}
 .strip .ico{width:44px;height:44px;border-radius:14px;background:var(--coral-soft);color:var(--coral-ink);display:grid;place-items:center;flex:none}
 /* steps */
 .steps-img{display:grid;gap:14px;grid-template-columns:1fr}
@@ -183,6 +186,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
 .cmp strong{display:block;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em;margin-top:4px}
 .cmp small{display:block;font-size:13px;color:var(--muted)}
 .fine{font-size:13px;color:var(--muted)}
+.offer.flip .vis{order:0}
 /* faq */
 .faq{display:grid;gap:10px;max-width:860px}
 .faq details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 20px}
@@ -224,7 +228,7 @@ box-shadow:0 18px 40px rgba(21,22,26,.2);transform:translateY(140%);transition:t
 }
 @media (min-width:1100px){ .nav{display:flex} .btn.sm{margin-left:8px} }
 @media (min-width:1220px){ .seller{display:block} }
-@media (max-width:400px){ .brand small{display:none} .btn.sm{padding:9px 13px;font-size:14px} }
+@media (max-width:400px){ .brand small{display:none} .btn.sm{padding:9px 13px;font-size:14px} .strip ul{gap:14px 10px;padding:16px 14px} .strip li{gap:9px;font-size:14px} .strip .ico{width:38px;height:38px;border-radius:12px} }
 @media (min-width:960px){
   .btn.sm{margin-left:auto}
   section{padding:96px 0}
@@ -236,6 +240,9 @@ box-shadow:0 18px 40px rgba(21,22,26,.2);transform:translateY(140%);transition:t
   .offer{grid-template-columns:1.05fr 1fr}
   .offer .vis img{aspect-ratio:auto;min-height:100%}
   .offer .copy{padding:44px 44px 44px 36px}
+  .offer.flip{grid-template-columns:1fr 1.05fr}
+  .offer.flip .vis{order:2}
+  .offer.flip .copy{padding:44px 36px 44px 44px}
   .sticky{display:none}
   footer .wrap{grid-template-columns:1.3fr 1fr;column-gap:40px}
   footer .legal{grid-column:1/-1}
@@ -245,32 +252,32 @@ box-shadow:0 18px 40px rgba(21,22,26,.2);transform:translateY(140%);transition:t
 main = f"""<section class="hero" id="top" aria-labelledby="h1">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="kicker"><i aria-hidden="true"></i>Magnet + Saugnapf · 360° drehbar</p>
+      <p class="kicker"><i aria-hidden="true"></i>Klappbar · 50 N Magnet · 720° drehbar</p>
       <h1 id="h1">Hände frei.<br><em>Überall.</em></h1>
-      <p class="lead">Andrücken, drehen, andocken: Der Magnet-Halter saugt sich an Fliesen, Spiegel, Glas und Armaturenbrett fest. Dein Handy klickt magnetisch an – hochkant oder quer.</p>
+      <p class="lead">Aufklappen, auf eine glatte Fläche setzen, Ring drehen: Der Halter saugt sich auf Armaturenbrett, Schreibtisch, Fliesen oder Glas fest. Dein Handy klickt magnetisch an. Zusammengeklappt passt er in jede Tasche.</p>
       <ul class="ticks">
-        <li>Ohne Bohren, ohne Kleber</li>
+        <li>Klappbar, passt in jede Tasche</li>
         <li>Starker Magnet für iPhone mit MagSafe</li>
-        <li>Mit einer Drehung wieder gelöst</li>
+        <li>Saugbasis: mit einer Drehung fest, ohne Bohren</li>
       </ul>
     </div>
 
     <figure class="hero-img">
-      <div class="frame"><img src="img/m-hero-1200.webp" srcset="img/m-hero-720.webp 720w, img/m-hero-1200.webp 1200w" sizes="(min-width:960px) 540px, calc(100vw - 40px)" width="1200" height="1490" alt="Magnet-Handyhalter mit Saugnapf an weißen Küchenfliesen, daran ein Smartphone mit Rezept" fetchpriority="high"></div>
-      <figcaption class="sticker"><span><b>−5 €</b>beim Kauf von 2 Haltern</span></figcaption>
+      <div class="frame"><img src="img/h2-hero-1200.webp" srcset="img/h2-hero-720.webp 720w, img/h2-hero-1200.webp 1200w" sizes="(min-width:960px) 540px, calc(100vw - 40px)" width="1200" height="1490" alt="Klappbarer Magnet-Handyhalter mit Saugbasis auf einer Marmor-Arbeitsplatte, daran ein Smartphone mit einem Nudelgericht auf dem Bildschirm" fetchpriority="high"></div>
+      <figcaption class="sticker"><span><b>50 N</b>Magnetkraft*</span></figcaption>
     </figure>
 
     <div class="buy" id="kaufen">
       <p class="stock"><i aria-hidden="true"></i>Auf Lager · Versand mit DHL aus Deutschland</p>
-      <div class="price" aria-live="polite"><strong id="priceMain">19,95&nbsp;€</strong><s id="priceWas" style="display:none"></s><span id="priceSub">inkl. MwSt., zzgl. 3,30 € Versand</span></div>
+      <div class="price" aria-live="polite"><strong id="priceMain">37,45 €</strong><s id="priceWas" style="display:none"></s><span id="priceSub">inkl. MwSt., zzgl. 3,30 € Versand</span></div>
       <form id="buyForm" aria-label="Menge wählen">
         <fieldset>
           <legend>Wie viele Halter?</legend>
-          <label class="opt"><input type="radio" name="opt" value="1" checked><span class="dot" aria-hidden="true"></span><span class="t">1 Halter</span><span class="sum">19,95&nbsp;€</span><span class="s">Für einen festen Platz</span></label>
-          <label class="opt"><input type="radio" name="opt" value="2"><span class="dot" aria-hidden="true"></span><span class="t">2 Halter <span class="badge">5&nbsp;€ günstiger</span></span><span class="sum">34,90&nbsp;€<s>39,90&nbsp;€</s></span><span class="s">Zum Beispiel fürs Bad und fürs Auto</span></label>
+          <label class="opt"><input type="radio" name="opt" value="1" checked><span class="dot" aria-hidden="true"></span><span class="t">1 Halter</span><span class="sum">37,45 €</span><span class="s">Für Auto, Küche oder Schreibtisch</span></label>
+          <label class="opt"><input type="radio" name="opt" value="2"><span class="dot" aria-hidden="true"></span><span class="t">2 Halter <span class="badge">Versand gratis</span></span><span class="sum">74,90 €</span><span class="s">Zum Beispiel fürs Auto und fürs Büro</span></label>
         </fieldset>
       </form>
-      <a class="btn big" id="buy" href="{URL1}"><span id="buyLabel">Jetzt bestellen · 19,95&nbsp;€</span>{ARROW}</a>
+      <a class="btn big" id="buy" href="{URL1}"><span id="buyLabel">Jetzt bestellen · 37,45 €</span>{ARROW}</a>
       <p class="ship">Weiter zur sicheren Kasse von GREENMNKY. Ab 50 € versandkostenfrei.</p>
       <ul class="pay" aria-label="Zahlarten"><li>PayPal</li><li>Apple Pay</li><li>Google Pay</li><li>Klarna</li><li>Kreditkarte</li></ul>
       <ul class="assure">
@@ -285,10 +292,10 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
 <div class="strip">
   <div class="wrap">
     <ul>
-      <li><span class="ico">{I_GLASS}</span>Hält auf Glas und Fliesen</li>
-      <li><span class="ico">{I_MAG}</span>Bis 50&nbsp;N Magnetkraft*</li>
-      <li><span class="ico">{I_JOINT}</span>Dreht und neigt sich</li>
-      <li><span class="ico">{I_DROP}</span>Saugnapf abwaschbar</li>
+      <li><span class="ico">{I_FOLD}</span>Klappbar und flach</li>
+      <li><span class="ico">{I_MAG}</span>50 N Magnetkraft*</li>
+      <li><span class="ico">{I_JOINT}</span>720° drehbar</li>
+      <li><span class="ico">{I_GLASS}</span>Hält auf glatten Flächen</li>
     </ul>
   </div>
 </div>
@@ -297,18 +304,36 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">So geht's</p>
-      <h2 id="h-so">In drei Sekunden<br><em>angebracht.</em></h2>
-      <p>Kein Werkzeug, kein Kleber, keine Löcher in den Fliesen. Und wenn du den Platz wechseln willst, ist er genauso schnell wieder ab.</p>
+      <h2 id="h-so">In drei Sekunden<br><em>startklar.</em></h2>
+      <p>Kein Werkzeug, kein Kleber, keine Löcher. Und am nächsten Ort ist er genauso schnell wieder ab.</p>
     </div>
     <div class="steps-img">
-      <figure class="shot"><img src="img/m-base.webp" width="1400" height="1045" alt="Eine Hand dreht den geriffelten Ring am Fuß des Halters, der Saugnapf liegt flach auf Marmor" loading="lazy"><figcaption>Drehen statt kleben</figcaption></figure>
-      <figure class="shot"><img src="img/m-snap.webp" width="1400" height="1045" alt="Ein Smartphone kurz bevor es an der runden Magnetplatte des Halters andockt" loading="lazy"><figcaption>Klick – und hält</figcaption></figure>
+      <figure class="shot"><img src="img/h2-base.webp" width="1400" height="1045" alt="Eine Hand dreht den geriffelten Ring an der Saugbasis des Halters auf einer Marmor-Arbeitsplatte" loading="lazy"><figcaption>Drehen statt kleben</figcaption></figure>
+      <figure class="shot"><img src="img/h2-snap.webp" width="1400" height="1045" alt="Eine Hand hält ein Smartphone an die runde Magnetplatte des Halters" loading="lazy"><figcaption>Klick – und hält</figcaption></figure>
     </div>
     <ol class="steps">
-      <li><h3>Andrücken</h3><p>Den Saugnapf auf eine glatte, saubere Fläche setzen.</p></li>
-      <li><h3>Drehen</h3><p>Den Ring am Fuß drehen: Das Vakuum zieht den Saugnapf fest. Zum Lösen einfach zurückdrehen.</p></li>
-      <li><h3>Andocken</h3><p>Handy ranhalten, klick. Das Gelenk ausrichten – hochkant, quer oder schräg.</p></li>
+      <li><h3>Aufklappen</h3><p>Die Magnetplatte hochklappen und die Saugbasis auf eine glatte, saubere Fläche setzen.</p></li>
+      <li><h3>Drehen</h3><p>Den Ring Richtung ON drehen: Das Vakuum zieht die Basis fest. Zum Lösen Richtung OFF drehen und an der Lasche ziehen.</p></li>
+      <li><h3>Andocken</h3><p>Handy ranhalten, klick. Dann ausrichten: hochkant, quer oder schräg.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="klappbar" aria-labelledby="h-klapp" style="padding-top:0">
+  <div class="wrap">
+    <div class="offer flip">
+      <figure class="vis"><img src="img/h2-fold.webp" width="1400" height="1045" alt="Der zusammengeklappte Halter liegt flach in einer Hand, daneben Autoschlüssel und ein Reisepass" loading="lazy"></figure>
+      <div class="copy">
+        <p class="eyebrow" style="margin:0">Klappbar</p>
+        <h2 id="h-klapp">Flach in der Tasche.<br><em>Stabil im Einsatz.</em></h2>
+        <p>Platte runterklappen, zusammenschieben, einstecken. Zusammengeklappt passt der Halter in die Jacken- oder Hosentasche, in den Rucksack oder ins Handschuhfach. Am nächsten Ort klappst du ihn in Sekunden wieder auf.</p>
+        <ul class="ticks">
+          <li>Fürs Mietauto und den Urlaub</li>
+          <li>Für Hotel, Büro und Homeoffice</li>
+          <li>Ohne Werkzeug, ohne Kleberreste</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -316,15 +341,15 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Einsatzorte</p>
-      <h2 id="h-orte">Ein Halter.<br><em>Viele Plätze.</em></h2>
+      <h2 id="h-orte">Ein Halter.<br><em>Alle Orte.</em></h2>
     </div>
     <div class="places">
-      <figure class="place"><img src="img/m-bath.webp" width="800" height="993" alt="Halter an einer Glaswand im Bad, daran ein Smartphone mit Video" loading="lazy"><figcaption><b>Bad</b><span>Am Spiegel oder an der Glaswand: Tutorials, Serien, Musik.</span></figcaption></figure>
-      <figure class="place"><img src="img/m-desk.webp" width="800" height="993" alt="Halter auf einem weißen Schreibtisch, daran ein Smartphone im Querformat mit Videocall" loading="lazy"><figcaption><b>Schreibtisch</b><span>Videocalls und zweiter Bildschirm, quer auf Augenhöhe.</span></figcaption></figure>
-      <figure class="place"><img src="img/m-car.webp" width="800" height="993" alt="Halter auf dem Armaturenbrett eines Autos, daran ein Smartphone mit Navigationskarte" loading="lazy"><figcaption><b>Auto</b><span>Navi im Blick, auf dem glatten Armaturenbrett oder an der Scheibe.</span></figcaption></figure>
-      <figure class="place"><img src="img/m-train.webp" width="800" height="993" alt="Halter am Zugfenster, daran ein Smartphone im Querformat mit Film" loading="lazy"><figcaption><b>Unterwegs</b><span>Am Zug- oder Hotelfenster: Filme schauen, ohne das Handy zu halten.</span></figcaption></figure>
+      <figure class="place"><img src="img/h2-car.webp" width="800" height="993" alt="Halter mit Saugbasis auf dem Armaturenbrett eines Autos, daran ein Smartphone mit Navigationskarte" loading="lazy"><figcaption><b>Auto</b><span>Navi im Blick, auf dem glatten Armaturenbrett.</span></figcaption></figure>
+      <figure class="place"><img src="img/h2-desk.webp" width="800" height="993" alt="Halter auf einem weißen Schreibtisch neben einem Laptop, daran ein Smartphone im Querformat mit Videocall" loading="lazy"><figcaption><b>Schreibtisch</b><span>Videocalls und zweiter Bildschirm, quer auf Augenhöhe.</span></figcaption></figure>
+      <figure class="place"><img src="img/h2-bath.webp" width="800" height="993" alt="Halter auf dem Marmorrand einer Badewanne, daran ein Smartphone im Querformat mit einer Serie" loading="lazy"><figcaption><b>Bad</b><span>Serie in der Wanne, Tutorial am Waschtisch.</span></figcaption></figure>
+      <figure class="place"><img src="img/h2-travel.webp" width="800" height="993" alt="Halter auf dem Klapptisch im Zug, daran ein Smartphone im Querformat mit einem Film" loading="lazy"><figcaption><b>Unterwegs</b><span>Am Klapptisch im Zug oder im Hotel: Filme schauen, ohne zu halten.</span></figcaption></figure>
     </div>
-    <p class="note">Abbildungen beispielhaft. Im Auto so anbringen, dass Sicht, Bedienelemente und Airbags frei bleiben.</p>
+    <p class="note">Abbildungen beispielhaft, Szenen mit KI erstellt. Im Auto so anbringen, dass Sicht, Bedienelemente und Airbags frei bleiben.</p>
   </div>
 </section>
 
@@ -333,13 +358,13 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
     <div class="head">
       <p class="eyebrow">Details</p>
       <h2 id="h-det">Klein. Stark.<br><em>Beweglich.</em></h2>
-      <p>Alles, was ein Halter für jeden Tag braucht – und nichts, was stört.</p>
+      <p>Alles, was ein Halter für jeden Tag braucht, und nichts, was stört.</p>
     </div>
     <div class="feats">
-      <div class="feat"><span class="ico">{I_MAG}</span><h3>Starker Magnet</h3><p>Laut Hersteller 17 Magnete und bis zu 50&nbsp;N Zugkraft. Das Handy bleibt dran, auch wenn du tippst.</p></div>
-      <div class="feat"><span class="ico">{I_TURN}</span><h3>Vakuum statt Kleber</h3><p>Der Drehring erzeugt Unterdruck. Hält auf Glas, Spiegel, Fliesen, Metall, Marmor und Acryl.</p></div>
-      <div class="feat"><span class="ico">{I_JOINT}</span><h3>Doppelgelenk</h3><p>Dreht und neigt sich in jede Richtung: hochkant, quer oder schräg.</p></div>
-      <div class="feat"><span class="ico">{I_DROP}</span><h3>Abwaschbar</h3><p>Lässt der Halt nach, den Saugnapf mit Wasser abspülen und trocknen lassen – dann saugt er wieder.</p></div>
+      <div class="feat"><span class="ico">{I_MAG}</span><h3>50 N Magnet</h3><p>Laut Hersteller 50 N Zugkraft. Das Handy bleibt dran, auch bei Bodenwellen und wenn du tippst.</p></div>
+      <div class="feat"><span class="ico">{I_TURN}</span><h3>Saugbasis mit Drehring</h3><p>Der Ring erzeugt Unterdruck statt Kleber. Hält auf Glas, Fliesen, Metall, Marmor, Acryl und glattem Kunststoff.</p></div>
+      <div class="feat"><span class="ico">{I_JOINT}</span><h3>720° drehbar</h3><p>Kugelgelenk und Klapparm: hochkant, quer oder schräg, genau in deinem Blickwinkel.</p></div>
+      <div class="feat"><span class="ico">{I_FOLD}</span><h3>Klappbar</h3><p>Zusammengeschoben ist er flach und rund. So passt er in jede Tasche.</p></div>
     </div>
     <p class="note">* Herstellerangaben.</p>
   </div>
@@ -356,7 +381,7 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
       <div class="fitcard"><span class="ico">{I_PHONE}</span><h3>Samsung, Pixel &amp; Co.</h3><p>Mit einer Magnet-Hülle oder einem Magnetring zum Aufkleben hält jedes Handy.</p></div>
     </div>
     <div class="surf">
-      <div><h3>Hält auf glatten Flächen</h3><ul class="chips"><li>Glas</li><li>Spiegel</li><li>Fliesen</li><li>Metall</li><li>Marmor</li><li>Acryl</li><li>glatter Kunststoff</li></ul></div>
+      <div><h3>Hält auf glatten Flächen</h3><ul class="chips"><li>Glas</li><li>Fliesen</li><li>Metall</li><li>Edelstahl</li><li>Marmor</li><li>Acryl</li><li>glatter Kunststoff</li><li>glattes Armaturenbrett</li></ul></div>
       <div><h3>Nicht geeignet für</h3><ul class="chips no"><li>Tapete</li><li>Putz</li><li>raues Holz</li><li>genarbten Kunststoff</li><li>Leder und Stoff</li></ul></div>
     </div>
   </div>
@@ -365,17 +390,17 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
 <section id="set" aria-labelledby="h-set" style="padding-top:0">
   <div class="wrap">
     <div class="offer">
-      <figure class="vis"><img src="img/m-duo.webp" width="1400" height="1045" alt="Zwei Magnet-Halter nebeneinander, an einem hängt ein Smartphone" loading="lazy"></figure>
+      <figure class="vis"><img src="img/h2-duo.webp" width="1400" height="1045" alt="Zwei Halter auf Marmor: einer aufgeklappt mit Smartphone, einer zusammengeklappt" loading="lazy"></figure>
       <div class="copy">
         <p class="eyebrow" style="margin:0">Doppelt praktisch</p>
-        <h2 id="h-set">Zwei Halter,<br><em>5 € günstiger.</em></h2>
-        <p>Einer fürs Bad, einer fürs Auto oder den Schreibtisch: Nimmst du zwei, sparst du 5 €. Der Rabatt wird an der Kasse automatisch abgezogen.</p>
+        <h2 id="h-set">Zwei Halter,<br><em>Versand gratis.</em></h2>
+        <p>Einer bleibt im Auto, einer am Schreibtisch oder in der Küche. Mit zwei Haltern liegst du über 50 € und zahlst keinen Versand.</p>
         <div class="cmp">
-          <div><span>1 Halter</span><strong>19,95 €</strong><small>zzgl. 3,30 € Versand</small></div>
-          <div class="best"><span>2 Halter</span><strong>34,90 €</strong><small><s>39,90 €</s> · du sparst 5 €</small></div>
+          <div><span>1 Halter</span><strong>37,45 €</strong><small>zzgl. 3,30 € Versand</small></div>
+          <div class="best"><span>2 Halter</span><strong>74,90 €</strong><small>versandkostenfrei</small></div>
         </div>
-        <button class="btn" type="button" data-pick="2">2 Halter wählen · 34,90 € {ARROW}</button>
-        <p class="fine">Kein Code nötig: Ab 2 Haltern im Warenkorb zieht die Kasse 5 € ab.</p>
+        <button class="btn" type="button" data-pick="2">2 Halter wählen · 74,90 € {ARROW}</button>
+        <p class="fine">Ab 50 € Bestellwert versenden wir mit DHL kostenlos.</p>
       </div>
     </div>
   </div>
@@ -388,13 +413,13 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
       <h2 id="h-faq">Gut zu wissen.</h2>
     </div>
     <div class="faq">
-      <details><summary>Hält der Halter auch im Auto?</summary><p>Ja, auf glatten, ebenen Flächen wie dem Armaturenbrett oder einer Scheibe. Bring ihn so an, dass Sicht, Bedienelemente und Airbags frei bleiben. Auf rauem oder genarbtem Kunststoff hält ein Saugnapf nicht zuverlässig.</p></details>
+      <details><summary>Hält der Halter auch im Auto?</summary><p>Ja, auf glatten, ebenen Flächen wie dem Armaturenbrett. Der Magnet hat laut Hersteller 50 N Zugkraft. Bring den Halter so an, dass Sicht, Bedienelemente und Airbags frei bleiben. Auf rauem oder genarbtem Kunststoff hält eine Saugbasis nicht zuverlässig.</p></details>
       <details><summary>Funktioniert er mit Handyhülle?</summary><p>Mit einer MagSafe- oder Magnet-Hülle ja. Bei Hüllen ohne Magnet brauchst du einen Magnetring zum Aufkleben.</p></details>
       <details><summary>Welche Handys passen?</summary><p>iPhone 12 bis 17 halten direkt über MagSafe. Andere Handys halten mit einer Magnet-Hülle oder einem Magnetring.</p></details>
-      <details><summary>Wie bekomme ich ihn wieder ab?</summary><p>Den Ring in die andere Richtung drehen: Das Vakuum löst sich und der Saugnapf kommt ab, ohne Kleberreste.</p></details>
-      <details><summary>Er hält nicht mehr so gut – was tun?</summary><p>Den Saugnapf mit Wasser abspülen, an der Luft trocknen lassen und die Fläche kurz abwischen. Staub und Fett sind die häufigsten Gründe.</p></details>
-      <details><summary>Wie funktioniert der Rabatt für 2 Halter?</summary><p>Automatisch: Liegen zwei Halter im Warenkorb, zieht die Kasse 5 € ab. Du brauchst keinen Code.</p></details>
-      <details><summary>Was kostet der Versand und wie schnell kommt er?</summary><p>Wir versenden mit DHL aus Deutschland. Unter 50 € kostet der Versand 3,30 €, ab 50 € nichts. Du hast 14 Tage Widerrufsrecht und 2 Jahre Gewährleistung.</p></details>
+      <details><summary>Wie bekomme ich ihn wieder ab?</summary><p>Den Ring Richtung OFF drehen und an der kleinen Lasche ziehen: Das Vakuum löst sich, ohne Kleberreste.</p></details>
+      <details><summary>Wie klein ist er zusammengeklappt?</summary><p>Platte runterklappen und zusammenschieben: Dann ist er flach und rund und passt in Jacken- oder Hosentasche, Rucksack oder Handschuhfach.</p></details>
+      <details><summary>Er hält nicht mehr so gut – was tun?</summary><p>Die Fläche und die Unterseite der Saugbasis mit einem feuchten Tuch reinigen und trocknen lassen. Staub und Fett sind die häufigsten Gründe.</p></details>
+      <details><summary>Was kostet der Versand und wie schnell kommt er?</summary><p>Wir versenden mit DHL aus Deutschland. Unter 50 € kostet der Versand 3,30 €, ab 50 € nichts, also schon ab 2 Haltern. Du hast 14 Tage Widerrufsrecht und 2 Jahre Gewährleistung.</p></details>
     </div>
   </div>
 </section>
@@ -402,7 +427,7 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
 <section class="final" aria-labelledby="h-final">
   <div class="wrap">
     <h2 id="h-final">Hände frei.<br>Ab heute.</h2>
-    <p>19,95 € für einen Halter, 34,90 € für zwei.</p>
+    <p>37,45 € für einen Halter, zwei versandkostenfrei.</p>
     <a class="btn ink" href="#kaufen">Jetzt bestellen {ARROW}</a>
     <p class="fine">14 Tage Widerruf · 2 Jahre Gewährleistung · Kasse von GREENMNKY, kein Kundenkonto nötig</p>
   </div>
@@ -415,12 +440,12 @@ LD = {
     "@context": "https://schema.org",
     "@graph": [
         {"@type": "Product", "@id": B + "#product",
-         "name": "Magnetischer Handyhalter mit Saugnapf, 360° drehbar, Schwarz",
-         "description": "Magnetischer Handyhalter mit Vakuum-Saugbasis für glatte Flächen wie Glas, Spiegel, Fliesen und Armaturenbrett. Drehbar für Hoch- und Querformat, für iPhone mit MagSafe und Handys mit Magnet-Hülle.",
+         "name": "Magnetischer Handyhalter klappbar & drehbar mit Saugbasis, Schwarz",
+         "description": "Klappbarer magnetischer Handyhalter mit Vakuum-Saugbasis und Drehring für glatte Flächen wie Armaturenbrett, Glas, Fliesen, Metall und Marmor. 720° drehbar für Hoch- und Querformat, 50 N Magnet laut Hersteller, für iPhone mit MagSafe und Handys mit Magnet-Hülle.",
          "brand": {"@type": "Brand", "name": "DEVIA"},
-         "sku": "120ES0870001",
-         "image": [B + "img/m-hero-1200.webp", B + "img/m-duo.webp", B + "img/m-car.webp"],
-         "offers": {"@type": "Offer", "url": B, "priceCurrency": "EUR", "price": "19.95",
+         "sku": "120ES0910001", "gtin13": "6942297129399",
+         "image": [B + "img/h2-hero-1200.webp", B + "img/h2-fold.webp", B + "img/h2-car.webp"],
+         "offers": {"@type": "Offer", "url": B, "priceCurrency": "EUR", "price": "37.45",
                     "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                     "seller": {"@type": "Organization", "name": "GREENMNKY GmbH"},
                     "shippingDetails": {"@type": "OfferShippingDetails",
@@ -431,7 +456,7 @@ LD = {
                                                 "merchantReturnDays": 14}}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "eazygadgetz", "item": "https://eazygadgetz.de/"},
-            {"@type": "ListItem", "position": 2, "name": "Magnet-Handyhalter mit Saugnapf", "item": B}]},
+            {"@type": "ListItem", "position": 2, "name": "Magnet-Handyhalter klappbar mit Saugbasis", "item": B}]},
     ]}
 
 JS = """(function(){
@@ -474,8 +499,8 @@ html = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <script>/* /phototag ohne Schrägstrich -> /phototag/ (sonst laden Bilder und Schriften nicht) */var p=location.pathname;if(p.slice(-1)!="/"&&p.split("/").pop().indexOf(".")<0)location.replace(p+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magnet-Handyhalter mit Saugnapf – hält an Fliesen, Spiegel und Glas | eazygadgetz</title>
-<meta name="description" content="Magnetischer Handyhalter mit Vakuum-Saugnapf: andrücken, drehen, Handy andocken. Für Küche, Bad, Schreibtisch und Auto, drehbar, für iPhone mit MagSafe. 19,95 €, zwei Halter 5 € günstiger.">
+<title>Magnet-Handyhalter klappbar mit Saugbasis – für Auto, Schreibtisch und Küche | eazygadgetz</title>
+<meta name="description" content="Klappbarer Magnet-Handyhalter mit Saugbasis: aufklappen, Ring drehen, Handy andocken. 50 N Magnet laut Hersteller, 720° drehbar, für iPhone mit MagSafe. 37,45 €, zwei Halter versandkostenfrei.">
 <link rel="canonical" href="{B}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F5F1EB">
@@ -485,16 +510,16 @@ html = f"""<!DOCTYPE html>
 <meta property="og:type" content="product">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="eazygadgetz">
-<meta property="og:title" content="Hände frei. Überall. – Magnet-Handyhalter mit Saugnapf">
-<meta property="og:description" content="Andrücken, drehen, andocken: hält an Fliesen, Spiegel, Glas und im Auto. 19,95 €, zwei Halter 5 € günstiger.">
+<meta property="og:title" content="Hände frei. Überall. – klappbarer Magnet-Handyhalter mit Saugbasis">
+<meta property="og:description" content="Aufklappen, Ring drehen, Handy dran: hält auf Armaturenbrett, Schreibtisch, Fliesen und Glas. Zusammengeklappt passt er in jede Tasche. 37,45 €.">
 <meta property="og:url" content="{B}">
-<meta property="og:image" content="{B}img/og.jpg">
+<meta property="og:image" content="{B}img/og-h2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/interdisplay-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/m-hero-1200.webp" imagesrcset="img/m-hero-720.webp 720w, img/m-hero-1200.webp 1200w" imagesizes="(min-width:960px) 540px, calc(100vw - 40px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/h2-hero-1200.webp" imagesrcset="img/h2-hero-720.webp 720w, img/h2-hero-1200.webp 1200w" imagesizes="(min-width:960px) 540px, calc(100vw - 40px)" fetchpriority="high">
 <style>{CSS}</style>
 <script type="application/ld+json">
 {json.dumps(LD, ensure_ascii=False)}
@@ -502,7 +527,7 @@ html = f"""<!DOCTYPE html>
 </head>
 <body>
 <a class="skip" href="#kaufen">Direkt zur Bestellung</a>
-<p class="topbar">Versand mit DHL aus Deutschland · <b>2 Halter: 5&nbsp;€ günstiger</b> · 14 Tage Widerruf</p>
+<p class="topbar">Versand mit DHL aus Deutschland · <b>2 Halter: Versand gratis</b> · 14 Tage Widerruf</p>
 <header class="site">
   <div class="wrap">
     <div class="brandwrap">
@@ -517,7 +542,7 @@ html = f"""<!DOCTYPE html>
       <a href="#passt">Passt zu</a>
       <a href="#faq">Fragen</a>
     </nav>
-    <a class="btn sm" href="#kaufen">Kaufen · 19,95&nbsp;€</a>
+    <a class="btn sm" href="#kaufen">Kaufen · 37,45&nbsp;€</a>
   </div>
 </header>
 <main>
@@ -543,13 +568,13 @@ html = f"""<!DOCTYPE html>
     <div class="legal" id="produktsicherheit">
       <p><strong>Hinweise zur Produktsicherheit.</strong> Verantwortlicher Wirtschaftsakteur in der EU: GREENMNKY GmbH, Lindigstraße 1, 63801 Kleinostheim, Deutschland, <a href="mailto:b2csupport@greenmnky.de">b2csupport@greenmnky.de</a>. Weitere Angaben findest du auf der Verpackung.</p>
       <p>Enthält starke Magnete: Abstand zu Herzschrittmachern, Bankkarten und anderen magnetischen Datenträgern halten. Nur auf glatten, sauberen Flächen anbringen. Im Auto so anbringen, dass Sicht, Bedienelemente und Airbags frei bleiben.</p>
-      <p>iPhone und MagSafe sind Marken der Apple Inc. Samsung ist eine Marke der Samsung Electronics Co., Ltd. Pixel ist eine Marke von Google LLC. Die Nennung dient nur dem Hinweis auf die Kompatibilität. Abbildungen beispielhaft.</p>
+      <p>iPhone und MagSafe sind Marken der Apple Inc. Samsung ist eine Marke der Samsung Electronics Co., Ltd. Pixel ist eine Marke von Google LLC. Die Nennung dient nur dem Hinweis auf die Kompatibilität. Abbildungen beispielhaft, Szenenbilder mit KI erstellt.</p>
     </div>
   </div>
 </footer>
 <div class="sticky" id="sticky" aria-hidden="true">
-  <img src="img/m-thumb.webp" width="200" height="200" alt="">
-  <div><b>Magnethalter</b><span id="stickySub">1 Halter · 19,95&nbsp;€</span></div>
+  <img src="img/h2-thumb.webp" width="176" height="176" alt="">
+  <div><b>Magnethalter</b><span id="stickySub">1 Halter · 37,45&nbsp;€</span></div>
   <a class="btn" id="stickyBuy" href="{URL1}" tabindex="-1">Bestellen</a>
 </div>
 <script>
