@@ -1,4 +1,4 @@
-"""Schreibt die JSON-LD-Blöcke (schema.org) in Startseite, Ring II, PhotoTag, SmartCharge 140, SmartCharge 65 und Cable 240. Idempotent: ersetzt vorhandene Blöcke."""
+"""Schreibt die JSON-LD-Blöcke (schema.org) in Startseite, Ring II, PhotoTag, SmartCharge 140, SmartCharge 65, Cable 240 und Blink 'n' Bass. Idempotent: ersetzt vorhandene Blöcke."""
 import json, pathlib, re
 B="https://eazygadgetz.de"
 ORG={"@type":"Organization","@id":B+"/#org","name":"eazygadgetz","legalName":"GREENMNKY GmbH","url":B+"/","logo":B+"/img/logo.png",
@@ -62,6 +62,13 @@ CB={"@context":"https://schema.org","@graph":[ORG,
    "brand":{"@type":"Brand","name":"GREENMNKY"},"sku":"CHA.GWT.CC240","gtin13":"4251772542038","color":"Schwarz",
    "image":[cbp+"img/k-hero-1200.webp",cbp+"img/k-display.webp",cbp+"img/k-laptop.webp",cbp+"img/cable-coil.webp"],"offers":offer(cbp,"24.95")},
   crumbs("SmartCharge Cable 240","/kabel-240/")]}
+bb=B+"/blink-n-bass/"
+bb_desc="Kompakter Bluetooth-Lautsprecher mit passiver Tieffrequenzmembran, RGB-Lichtmodi und eingebautem Magnet. Zwei Speaker per TWS koppelbar für echtes Stereo. Bluetooth 5.3, 600-mAh-Akku für bis zu 8 Stunden Musik, Laden per USB-C, Gehäuse aus recyceltem ABS. Mit Magnetic Ring und USB-C-Ladekabel."
+BB={"@context":"https://schema.org","@graph":[ORG,
+  {"@type":"Product","@id":bb+"#product","name":"Blink 'n' Bass – Mini Bluetooth Lautsprecher mit Magnet & RGB Licht","description":bb_desc,"url":bb,
+   "brand":{"@type":"Brand","name":"GREENMNKY"},"sku":"GM.SP01",
+   "image":[bb+"img/og-dhdl.webp",bb+"img/tile-loud.webp",bb+"img/tile-pair.webp"],"offers":offer(bb,"23.96")},
+  crumbs("Blink 'n' Bass","/blink-n-bass/")]}
 HG={"@context":"https://schema.org","@graph":[ORG,{"@type":"WebSite","@id":B+"/#website","url":B+"/","name":"eazygadgetz","inLanguage":"de","publisher":SELLER}]}
 
 def inject(path,data,marker):
@@ -77,3 +84,4 @@ inject(R/"index.html",HG,'<link rel="preload" href="/ring-ii/fonts/rubik.woff2"'
 inject(R/"smartcharge-140/index.html",SC,'<link rel="preload" href="fonts/rubik.woff2"')
 inject(R/"smartcharge-65/index.html",S65,'<link rel="preload" href="fonts/rubik.woff2"')
 inject(R/"kabel-240/index.html",CB,'<link rel="preload" href="fonts/rubik.woff2"')
+inject(R/"blink-n-bass/index.html",BB,'<link rel="preload" href="/ring-ii/fonts/rubik.woff2"')
