@@ -104,7 +104,8 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(7,7,11,.74);backdro
 .btn.ghost:hover{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate;padding:22px 0 0}
+/* overflow:clip statt hidden, sonst greift position:sticky am Produktbild nicht (hidden bleibt als Rückfall für alte Browser) */
+.hero{position:relative;overflow:hidden;overflow:clip;isolation:isolate;padding:22px 0 0}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask:radial-gradient(ellipse 85% 65% at 65% 35%,#000 25%,transparent 78%);mask:radial-gradient(ellipse 85% 65% at 65% 35%,#000 25%,transparent 78%)}
 .hero::after{content:"";position:absolute;z-index:-1;left:var(--mx,70%);top:var(--my,30%);width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,90,255,.16),transparent);pointer-events:none;transition:left .4s ease-out,top .4s ease-out}
 .blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.42;pointer-events:none;will-change:transform}
@@ -347,7 +348,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media (min-width:960px){
   .hero{padding:52px 0 0}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"head stage" "body stage";column-gap:52px;row-gap:24px;align-items:start}
-  .hero-stage{align-self:start;margin-top:26px}
+  .hero-stage{align-self:start;position:sticky;top:90px;margin-top:26px}
   .hero h1{font-size:clamp(3.4rem,5.2vw,4.6rem)}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .split{grid-template-columns:1fr 1fr;gap:64px}
