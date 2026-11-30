@@ -3,7 +3,8 @@ Eigener Look (Leinen/Koralle, Inter Display), unabhängig vom GREENMNKY-Grün de
 Produkt (seit 30.11.2026): DEVIA, „Magnetischer Handyhalter klappbar & drehbar mit Saugbasis, Schwarz“,
 Shopify-Variante 54758868877580, SKU 120ES0910001, EAN 6942297129399, 37,45 €. Angebot: 2 Halter = 74,90 €,
 damit über 50 € und versandkostenfrei (kein Rabatt). Vorher stand hier der falsche Halter (Variante 54777969803532).
-Bilder: generiert mit dem Shopify-Produktfoto und den DEVIA-Renderings als Vorlage (img/h2-*.webp);
+Bilder: generiert mit dem Shopify-Produktfoto und den DEVIA-Renderings als Vorlage (img/h3-*.webp, Größe gegen Handy/Hand geprüft:
+Sockel ca. 5,5 cm = rund ein Drittel der Handyhöhe);
 Startseiten-Karte h2-card.webp = echtes Produktfoto freigestellt."""
 import json
 import pathlib
@@ -263,7 +264,7 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
     </div>
 
     <figure class="hero-img">
-      <div class="frame"><img src="img/h2-hero-1200.webp" srcset="img/h2-hero-720.webp 720w, img/h2-hero-1200.webp 1200w" sizes="(min-width:960px) 540px, calc(100vw - 40px)" width="1200" height="1490" alt="Klappbarer Magnet-Handyhalter mit Saugbasis auf einer Marmor-Arbeitsplatte, daran ein Smartphone mit einem Nudelgericht auf dem Bildschirm" fetchpriority="high"></div>
+      <div class="frame"><img src="img/h3-hero-1200.webp" srcset="img/h3-hero-720.webp 720w, img/h3-hero-1200.webp 1200w" sizes="(min-width:960px) 540px, calc(100vw - 40px)" width="1200" height="1490" alt="Kleiner klappbarer Magnet-Handyhalter mit Saugbasis auf einer Marmor-Arbeitsplatte, daran ein Smartphone mit einem Nudelgericht auf dem Bildschirm" fetchpriority="high"></div>
       <figcaption class="sticker"><span><b>50 N</b>Magnetkraft*</span></figcaption>
     </figure>
 
@@ -308,8 +309,8 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
       <p>Kein Werkzeug, kein Kleber, keine Löcher. Und am nächsten Ort ist er genauso schnell wieder ab.</p>
     </div>
     <div class="steps-img">
-      <figure class="shot"><img src="img/h2-base.webp" width="1400" height="1045" alt="Eine Hand dreht den geriffelten Ring an der Saugbasis des Halters auf einer Marmor-Arbeitsplatte" loading="lazy"><figcaption>Drehen statt kleben</figcaption></figure>
-      <figure class="shot"><img src="img/h2-snap.webp" width="1400" height="1045" alt="Eine Hand hält ein Smartphone an die runde Magnetplatte des Halters" loading="lazy"><figcaption>Klick – und hält</figcaption></figure>
+      <figure class="shot"><img src="img/h3-base.webp" width="1400" height="1045" alt="Eine Hand dreht den geriffelten Ring an der Saugbasis des Halters auf einer Marmor-Arbeitsplatte" loading="lazy"><figcaption>Drehen statt kleben</figcaption></figure>
+      <figure class="shot"><img src="img/h3-snap.webp" width="1400" height="1045" alt="Eine Hand hält ein Smartphone an die runde Magnetplatte des Halters" loading="lazy"><figcaption>Klick – und hält</figcaption></figure>
     </div>
     <ol class="steps">
       <li><h3>Aufklappen</h3><p>Die Magnetplatte hochklappen und die Saugbasis auf eine glatte, saubere Fläche setzen.</p></li>
@@ -322,7 +323,7 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
 <section id="klappbar" aria-labelledby="h-klapp" style="padding-top:0">
   <div class="wrap">
     <div class="offer flip">
-      <figure class="vis"><img src="img/h2-fold.webp" width="1400" height="1045" alt="Der zusammengeklappte Halter liegt flach in einer Hand, daneben Autoschlüssel und ein Reisepass" loading="lazy"></figure>
+      <figure class="vis"><img src="img/h3-fold.webp" width="1400" height="1045" alt="Der zusammengeklappte Halter zwischen Daumen und Fingern, kaum größer als die Fingerspitzen, daneben Autoschlüssel und ein Reisepass" loading="lazy"></figure>
       <div class="copy">
         <p class="eyebrow" style="margin:0">Klappbar</p>
         <h2 id="h-klapp">Flach in der Tasche.<br><em>Stabil im Einsatz.</em></h2>
@@ -344,10 +345,10 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
       <h2 id="h-orte">Ein Halter.<br><em>Alle Orte.</em></h2>
     </div>
     <div class="places">
-      <figure class="place"><img src="img/h2-car.webp" width="800" height="993" alt="Halter mit Saugbasis auf dem Armaturenbrett eines Autos, daran ein Smartphone mit Navigationskarte" loading="lazy"><figcaption><b>Auto</b><span>Navi im Blick, auf dem glatten Armaturenbrett.</span></figcaption></figure>
-      <figure class="place"><img src="img/h2-desk.webp" width="800" height="993" alt="Halter auf einem weißen Schreibtisch neben einem Laptop, daran ein Smartphone im Querformat mit Videocall" loading="lazy"><figcaption><b>Schreibtisch</b><span>Videocalls und zweiter Bildschirm, quer auf Augenhöhe.</span></figcaption></figure>
-      <figure class="place"><img src="img/h2-bath.webp" width="800" height="993" alt="Halter auf dem Marmorrand einer Badewanne, daran ein Smartphone im Querformat mit einer Serie" loading="lazy"><figcaption><b>Bad</b><span>Serie in der Wanne, Tutorial am Waschtisch.</span></figcaption></figure>
-      <figure class="place"><img src="img/h2-travel.webp" width="800" height="993" alt="Halter auf dem Klapptisch im Zug, daran ein Smartphone im Querformat mit einem Film" loading="lazy"><figcaption><b>Unterwegs</b><span>Am Klapptisch im Zug oder im Hotel: Filme schauen, ohne zu halten.</span></figcaption></figure>
+      <figure class="place"><img src="img/h3-car.webp" width="800" height="993" alt="Halter mit Saugbasis auf dem Armaturenbrett eines Autos, daran ein Smartphone mit Navigationskarte" loading="lazy"><figcaption><b>Auto</b><span>Navi im Blick, auf dem glatten Armaturenbrett.</span></figcaption></figure>
+      <figure class="place"><img src="img/h3-desk.webp" width="800" height="993" alt="Halter auf einem weißen Schreibtisch neben einem Laptop, daran ein Smartphone mit Videocall" loading="lazy"><figcaption><b>Schreibtisch</b><span>Videocalls auf Augenhöhe, hochkant oder quer.</span></figcaption></figure>
+      <figure class="place"><img src="img/h3-bath.webp" width="800" height="993" alt="Halter auf dem Marmorrand einer Badewanne, daran ein Smartphone mit einem Strandvideo" loading="lazy"><figcaption><b>Bad</b><span>Serie in der Wanne, Tutorial am Waschtisch.</span></figcaption></figure>
+      <figure class="place"><img src="img/h3-travel.webp" width="800" height="993" alt="Halter auf dem Klapptisch im Zug, daran ein Smartphone mit einem Video" loading="lazy"><figcaption><b>Unterwegs</b><span>Am Klapptisch im Zug oder im Hotel: Videos schauen, ohne zu halten.</span></figcaption></figure>
     </div>
     <p class="note">Abbildungen beispielhaft, Szenen mit KI erstellt. Im Auto so anbringen, dass Sicht, Bedienelemente und Airbags frei bleiben.</p>
   </div>
@@ -390,7 +391,7 @@ main = f"""<section class="hero" id="top" aria-labelledby="h1">
 <section id="set" aria-labelledby="h-set" style="padding-top:0">
   <div class="wrap">
     <div class="offer">
-      <figure class="vis"><img src="img/h2-duo.webp" width="1400" height="1045" alt="Zwei Halter auf Marmor: einer aufgeklappt mit Smartphone, einer zusammengeklappt" loading="lazy"></figure>
+      <figure class="vis"><img src="img/h3-duo.webp" width="1400" height="1045" alt="Zwei Halter auf Marmor: einer aufgeklappt mit Smartphone, einer zusammengeklappt" loading="lazy"></figure>
       <div class="copy">
         <p class="eyebrow" style="margin:0">Doppelt praktisch</p>
         <h2 id="h-set">Zwei Halter,<br><em>Versand gratis.</em></h2>
@@ -444,7 +445,7 @@ LD = {
          "description": "Klappbarer magnetischer Handyhalter mit Vakuum-Saugbasis und Drehring für glatte Flächen wie Armaturenbrett, Glas, Fliesen, Metall und Marmor. 720° drehbar für Hoch- und Querformat, 50 N Magnet laut Hersteller, für iPhone mit MagSafe und Handys mit Magnet-Hülle.",
          "brand": {"@type": "Brand", "name": "DEVIA"},
          "sku": "120ES0910001", "gtin13": "6942297129399",
-         "image": [B + "img/h2-hero-1200.webp", B + "img/h2-fold.webp", B + "img/h2-car.webp"],
+         "image": [B + "img/h3-hero-1200.webp", B + "img/h3-fold.webp", B + "img/h3-car.webp"],
          "offers": {"@type": "Offer", "url": B, "priceCurrency": "EUR", "price": "37.45",
                     "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                     "seller": {"@type": "Organization", "name": "GREENMNKY GmbH"},
@@ -513,13 +514,13 @@ html = f"""<!DOCTYPE html>
 <meta property="og:title" content="Hände frei. Überall. – klappbarer Magnet-Handyhalter mit Saugbasis">
 <meta property="og:description" content="Aufklappen, Ring drehen, Handy dran: hält auf Armaturenbrett, Schreibtisch, Fliesen und Glas. Zusammengeklappt passt er in jede Tasche. 37,45 €.">
 <meta property="og:url" content="{B}">
-<meta property="og:image" content="{B}img/og-h2.jpg">
+<meta property="og:image" content="{B}img/og-h3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/interdisplay-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/h2-hero-1200.webp" imagesrcset="img/h2-hero-720.webp 720w, img/h2-hero-1200.webp 1200w" imagesizes="(min-width:960px) 540px, calc(100vw - 40px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/h3-hero-1200.webp" imagesrcset="img/h3-hero-720.webp 720w, img/h3-hero-1200.webp 1200w" imagesizes="(min-width:960px) 540px, calc(100vw - 40px)" fetchpriority="high">
 <style>{CSS}</style>
 <script type="application/ld+json">
 {json.dumps(LD, ensure_ascii=False)}
