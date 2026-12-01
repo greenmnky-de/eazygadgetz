@@ -79,7 +79,7 @@ def offer_gravur(url,price):
 GP={"@context":"https://schema.org","@graph":[ORG,
   {"@type":"Product","@id":gp+"#product","name":"Powerbank 10.000 mAh mit integrierten Kabeln und leuchtender Gravur","description":gp_desc,"url":gp,
    "brand":{"@type":"Brand","name":"GREENMNKY"},"sku":"ZB.PB.10k_2",
-   "image":[gp+"img/og.jpg",gp+"img/front-900.webp",gp+"img/cables.webp"],"offers":offer_gravur(gp,"39.95")},
+   "image":[gp+"img/og.jpg",gp+"img/front-900.webp",gp+"img/cables.webp"],"offers":offer_gravur(gp,"34.95")},
   crumbs("Powerbank mit Gravur","/gravur-powerbank/")]}
 HG={"@context":"https://schema.org","@graph":[ORG,{"@type":"WebSite","@id":B+"/#website","url":B+"/","name":"eazygadgetz","inLanguage":"de","publisher":SELLER}]}
 
