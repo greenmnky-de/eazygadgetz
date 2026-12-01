@@ -126,10 +126,6 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(10,11,13,.82);backd
 .prod:hover .go svg{transform:translateX(3px)}
 .prod.soon{border-style:dashed;opacity:.85}
 .prod.soon .vis{background:var(--bg2)}
-/* Blink 'n' Bass: breite Kachel über dem Raster, Speaker wechselt die Lichtfarbe wie auf der Produktseite */
-.prod.feat .vis::before{content:"";position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(45,125,255,.6),rgba(45,125,255,.16) 55%,transparent 72%);animation:egz-hue 11s linear infinite}
-.prod .vis img.rgb{position:relative;width:48%;margin-top:7%;animation:egz-hue 11s linear infinite}
-@keyframes egz-hue{to{filter:hue-rotate(360deg)}}
 
 .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
 .trust ul{list-style:none;margin:0 auto;padding:0 20px;max-width:var(--wrap);display:grid;grid-template-columns:repeat(2,1fr)}
@@ -169,8 +165,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   .legal{grid-column:1/-1}
 }
 @media (min-width:1100px){ .grid{grid-template-columns:repeat(3,1fr)} }
-@media (min-width:640px){ .prod.feat{grid-column:1/-1} .prod.feat .vis{aspect-ratio:2/1} .prod.feat .vis::before{width:44%} .prod.feat .vis img.rgb{width:34%;margin-top:4%} }
-@media (min-width:900px){ .prod.feat{grid-template-columns:1.1fr 1fr;grid-template-rows:none} .prod.feat .vis{aspect-ratio:auto;min-height:420px} .prod.feat .vis::before{width:64%} .prod.feat .vis img.rgb{width:46%;margin-top:0} .prod.feat .body{align-content:center;padding:34px 40px} }
 @media (min-width:960px){
   .hero{padding:96px 0 30px}
   .grid{gap:24px}
@@ -216,10 +210,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 <section class="products" id="gadgets" aria-label="Unsere Gadgets">
   <div class="wrap">
     <div class="grid">
-      <a class="prod feat" href="/blink-n-bass/" style="--c:var(--violet)">
+      <a class="prod" href="/blink-n-bass/" style="--c:var(--violet)">
         <div class="vis">
           <span class="tagline"><i aria-hidden="true"></i>Neu · Bass, Licht &amp; Magnet</span>
-          <img class="rgb" src="/blink-n-bass/img/speaker-blue.webp" width="442" height="408" alt="Blink ’n’ Bass, kleiner Bluetooth-Speaker mit leuchtendem RGB-Licht">
+          <img src="/blink-n-bass/img/speaker-blue.webp" width="442" height="408" alt="Blink ’n’ Bass, kleiner Bluetooth-Speaker mit leuchtendem RGB-Licht">
         </div>
         <div class="body">
           <p class="mono">Party, Balkon &amp; Schreibtisch</p>
