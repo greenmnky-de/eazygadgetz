@@ -1,4 +1,4 @@
-"""Schreibt die JSON-LD-Blöcke (schema.org) in Startseite, Ring II, PhotoTag, SmartCharge 140, SmartCharge 65, Cable 240 und Blink 'n' Bass. Idempotent: ersetzt vorhandene Blöcke."""
+"""Schreibt die JSON-LD-Blöcke (schema.org) in Startseite, Ring II, PhotoTag, SmartCharge 140, SmartCharge 65, Cable 240, Blink 'n' Bass und Gravur-Powerbank. Idempotent: ersetzt vorhandene Blöcke."""
 import json, pathlib, re
 B="https://eazygadgetz.de"
 ORG={"@type":"Organization","@id":B+"/#org","name":"eazygadgetz","legalName":"GREENMNKY GmbH","url":B+"/","logo":B+"/img/logo.png",
@@ -20,12 +20,14 @@ def crumbs(name,path):
 
 pt=B+"/phototag/"
 pt_desc="Bluetooth-Tracker mit Farb-E-Ink-Display: zeigt dein eigenes Foto und auf Knopfdruck deine Kontaktkarte. Wiederfinden über Apple „Wo ist?“ (ab iOS 14) oder Google Find Hub (ab Android 11), Signalton bis 90 dB, Knopfzelle CR2032 bis zu 10 Monate, Aluminium, IP65, 15 g."
+# Ausverkaufte Farben (gleich halten mit OUT in phototag/index.html)
+OUT_PT={"Orange":"https://schema.org/OutOfStock"}
 VAR=[("Schwarz","WA.PT.B","6980145640009","var-black.webp"),("Rosé","WA.PT.RG","6980145640955","var-rose.webp"),("Orange","WA.PT.O","6980145640993","var-orange.webp")]
 PG={"@context":"https://schema.org","@graph":[ORG,
   {"@type":"ProductGroup","@id":pt+"#product","name":"PhotoTag – Tracker mit Foto-Display für iPhone & Android","description":pt_desc,"url":pt,
    "brand":{"@type":"Brand","name":"PhotoTag"},"productGroupID":"WA.PT","variesBy":["https://schema.org/color"],
    "image":[pt+"img/var-black.webp",pt+"img/koffer-beagle.webp",pt+"img/foto-eink.webp",pt+"img/tag-hand.webp"],
-   "hasVariant":[{"@type":"Product","name":f"PhotoTag {n}","description":f"PhotoTag in {n}. "+pt_desc,"sku":sku,"gtin13":ean,"color":n,"image":pt+"img/"+img,"offers":offer(pt,"29.99")} for n,sku,ean,img in VAR]},
+   "hasVariant":[{"@type":"Product","name":f"PhotoTag {n}","description":f"PhotoTag in {n}. "+pt_desc,"sku":sku,"gtin13":ean,"color":n,"image":pt+"img/"+img,"offers":offer(pt,"29.99",OUT_PT.get(n,"https://schema.org/InStock"))} for n,sku,ean,img in VAR]},
   crumbs("PhotoTag","/phototag/")]}
 r=B+"/ring-ii/"
 r_desc="Bluetooth-Fernbedienung als Ring für GoPro, DJI und Insta360 sowie Smartphone: Foto auslösen, Video starten, Musik steuern, Kurzvideos wischen. Drei Modi, ca. 8 h Akku, magnetisches Laden, Silikonringe in S, M und L im Lieferumfang."
@@ -69,6 +71,16 @@ BB={"@context":"https://schema.org","@graph":[ORG,
    "brand":{"@type":"Brand","name":"GREENMNKY"},"sku":"GM.SP01",
    "image":[bb+"img/og-dhdl.webp",bb+"img/tile-loud.webp",bb+"img/tile-pair.webp"],"offers":offer(bb,"23.96")},
   crumbs("Blink 'n' Bass","/blink-n-bass/")]}
+gp=B+"/gravur-powerbank/"
+gp_desc="Powerbank mit 10.000 mAh, bis zu 22,5 W, integrierten Kabeln für USB-C und Lightning, digitaler Akkuanzeige und persönlicher LED-Gravur. Gehäuse mit 20 % recyceltem Material."
+def offer_gravur(url,price):
+    # Gravur: Bearbeitungszeit noch nicht festgelegt, deshalb ohne Lieferzeit. Personalisierte Ware: keine Rückgabe-Angabe.
+    o=offer(url,price); o["shippingDetails"]={k:v for k,v in SHIP.items() if k!="deliveryTime"}; del o["hasMerchantReturnPolicy"]; return o
+GP={"@context":"https://schema.org","@graph":[ORG,
+  {"@type":"Product","@id":gp+"#product","name":"Powerbank 10.000 mAh mit integrierten Kabeln und leuchtender Gravur","description":gp_desc,"url":gp,
+   "brand":{"@type":"Brand","name":"GREENMNKY"},"sku":"ZB.PB.10k_2",
+   "image":[gp+"img/og.jpg",gp+"img/front-900.webp",gp+"img/cables.webp"],"offers":offer_gravur(gp,"39.95")},
+  crumbs("Powerbank mit Gravur","/gravur-powerbank/")]}
 HG={"@context":"https://schema.org","@graph":[ORG,{"@type":"WebSite","@id":B+"/#website","url":B+"/","name":"eazygadgetz","inLanguage":"de","publisher":SELLER}]}
 
 def inject(path,data,marker):
@@ -85,3 +97,4 @@ inject(R/"smartcharge-140/index.html",SC,'<link rel="preload" href="fonts/rubik.
 inject(R/"smartcharge-65/index.html",S65,'<link rel="preload" href="fonts/rubik.woff2"')
 inject(R/"kabel-240/index.html",CB,'<link rel="preload" href="fonts/rubik.woff2"')
 inject(R/"blink-n-bass/index.html",BB,'<link rel="preload" href="/ring-ii/fonts/rubik.woff2"')
+inject(R/"gravur-powerbank/index.html",GP,'<link rel="preload" href="/ring-ii/fonts/rubik.woff2"')

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>/* /gravur-powerbank ohne Schrägstrich -> /gravur-powerbank/ (sonst laden Bilder und Schriften nicht) */var p=location.pathname;if(p.slice(-1)!="/"&&p.split("/").pop().indexOf(".")<0)location.replace(p+"/"+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161818">
+<title>Powerbank mit leuchtender Gravur: dein Name drauf | eazygadgetz</title>
+<meta name="description" content="10.000-mAh-Powerbank mit integrierten Kabeln und leuchtender LED-Gravur. Tipp deinen Namen ein, sieh ihn live und bestell für 39,95 € inklusive Gravur.">
+<meta property="og:title" content="Power mit deinem Namen: Powerbank mit leuchtender Gravur">
+<meta property="og:description" content="Kabel schon dran, 10.000 mAh, und dein Name leuchtet mit. 39,95 € inklusive Gravur.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://eazygadgetz.de/gravur-powerbank/">
+<meta property="og:image" content="https://eazygadgetz.de/gravur-powerbank/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Powerbank von vorne, der Name Lena leuchtet als Gravur auf der grauen Front">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="eazygadgetz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eazygadgetz.de/gravur-powerbank/img/og.jpg">
+<link rel="canonical" href="https://eazygadgetz.de/gravur-powerbank/">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="256x256">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://eazygadgetz.de/#org","name":"eazygadgetz","legalName":"GREENMNKY GmbH","url":"https://eazygadgetz.de/","logo":"https://eazygadgetz.de/img/logo.png","email":"b2csupport@greenmnky.de","telephone":"+49 6021 4376840","address":{"@type":"PostalAddress","streetAddress":"Lindigstraße 1","postalCode":"63801","addressLocality":"Kleinostheim","addressCountry":"DE"},"sameAs":["https://greenmnky.de"]},{"@type":"Product","@id":"https://eazygadgetz.de/gravur-powerbank/#product","name":"Powerbank 10.000 mAh mit integrierten Kabeln und leuchtender Gravur","description":"Powerbank mit 10.000 mAh, bis zu 22,5 W, integrierten Kabeln für USB-C und Lightning, digitaler Akkuanzeige und persönlicher LED-Gravur. Gehäuse mit 20 % recyceltem Material.","url":"https://eazygadgetz.de/gravur-powerbank/","brand":{"@type":"Brand","name":"GREENMNKY"},"sku":"ZB.PB.10k_2","image":["https://eazygadgetz.de/gravur-powerbank/img/og.jpg","https://eazygadgetz.de/gravur-powerbank/img/front-900.webp","https://eazygadgetz.de/gravur-powerbank/img/cables.webp"],"offers":{"@type":"Offer","url":"https://eazygadgetz.de/gravur-powerbank/","price":"39.95","priceCurrency":"EUR","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"https://eazygadgetz.de/#org"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"3.30","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"DE"}}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"eazygadgetz","item":"https://eazygadgetz.de/"},{"@type":"ListItem","position":2,"name":"Powerbank mit Gravur","item":"https://eazygadgetz.de/gravur-powerbank/"}]}]}
+</script>
+<link rel="preload" href="/ring-ii/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/front-900.webp" as="image">
+<style>
+/* Layout: Nacht. Alles ist dunkel, das einzige Licht ist die Gravur: dein Text leuchtet weiß auf der Powerbank.
+   Akzent ist das GREENMNKY-Grün aus den Produktbildern (Kaufen-Button, Labels, Auswahl). */
+:root{
+  --bg:#161818;
+  --bg2:#1D2022;
+  --bg3:#25292C;
+  --photo:#161818;
+  --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.16);
+  --text:#F4F5F2;
+  --soft:#B2B8B0;
+  --dim:#7F867E;
+  --green:#00D231;
+  --green-hi:#2DE35A;
+  --green-ink:#03140A;
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --radius:24px;
+  --wrap:1200px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+@font-face{font-family:"Rubik";src:url("/ring-ii/fonts/rubik.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/ring-ii/fonts/plexmono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/ring-ii/fonts/plexmono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+/* die drei Gravur-Schriften = dieselben wie im Kickflip-Gestalter auf greenmnky.de */
+@font-face{font-family:"Satisfy";src:url("fonts/satisfy.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shippori Mincho";src:url("fonts/shippori-500.woff2") format("woff2");font-weight:500;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:850;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+main{overflow-x:clip}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lit{color:#fff;text-shadow:0 0 2px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.55),0 0 30px rgba(170,215,255,.45)}
+
+/* top bar + header */
+.bar{background:#000;color:var(--soft);text-align:center;padding:9px 14px;font-size:11.5px;line-height:1.4}
+.bar b{color:#fff;font-weight:500}
+header.site{position:sticky;top:0;z-index:40;background:rgba(22,24,24,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.brand{display:grid;gap:3px;line-height:1}
+.home{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 0;color:var(--dim);text-decoration:none;width:max-content}
+.home::before{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:1px}
+.home:hover{color:var(--text)}
+.home img{width:14px;height:14px;margin:0 1px 0 2px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.025em;white-space:nowrap}
+.pb{position:relative;width:14px;height:20px;border:2px solid var(--text);border-radius:4px;flex:none}
+.pb::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:2px;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff,0 0 12px rgba(170,215,255,.9);animation:breathe 2.8s ease-in-out infinite}
+.seller{color:var(--dim);font-size:11px;border-left:1px solid var(--line);padding-left:14px;margin-left:-12px}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{text-decoration:none;font-size:15px;color:var(--soft)}
+.nav a:hover{color:var(--text)}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--green);color:var(--green-ink);font:inherit;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .25s ease,background .2s ease;white-space:nowrap}
+.btn:hover{background:var(--green-hi);box-shadow:0 16px 50px -12px rgba(0,210,49,.7)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn svg{flex:none;transition:transform .2s ease}
+.btn:hover svg{transform:translateX(3px)}
+.btn.buy{box-shadow:0 14px 44px -16px rgba(0,210,49,.75)}
+.btn.buy::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg);animation:sheen 5s ease-in-out 1.8s infinite}
+.btn.small{min-height:42px;padding:0 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+/* hero */
+/* overflow:clip statt hidden, sonst greift position:sticky am Produktbild nicht (hidden bleibt als Rückfall für alte Browser) */
+.hero{position:relative;overflow:hidden;overflow:clip;isolation:isolate;padding:22px 0 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask:radial-gradient(ellipse 85% 60% at 60% 30%,#000 20%,transparent 75%);mask:radial-gradient(ellipse 85% 60% at 60% 30%,#000 20%,transparent 75%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "body";gap:16px}
+.hero-head{grid-area:head}
+.hero-stage{grid-area:stage;position:relative}
+.hero-body{grid-area:body;display:grid;gap:22px;min-width:0}
+.deal{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:500;animation:fadeup .7s var(--ease) both}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 16px rgba(170,215,255,.9);animation:breathe 2.8s ease-in-out infinite;flex:none}
+.hero h1{font-size:clamp(2.35rem,9.6vw,4.5rem);margin-top:16px}
+.ln{display:block;overflow:hidden;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.ln>span{display:inline-block;animation:rise .95s var(--ease) both}
+.ln+.ln>span{animation-delay:.12s}
+.ln.lt{overflow:visible}
+.ln.lt>span{animation:lighton 1.4s ease-out .35s both}
+.lead{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--soft);max-width:33em;animation:fadeup .8s var(--ease) .3s both}
+.lead strong{color:var(--text);font-weight:600}
+
+/* bühne: das echte Foto, die Gravur liegt live darüber */
+.stage{position:relative;width:min(100%,460px);margin:0 auto;animation:fadeup 1s var(--ease) .12s both}
+.stage::before{content:"";position:absolute;left:50%;top:58%;width:70%;height:55%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(150,200,255,.16),transparent);z-index:-1;animation:breathe 4s ease-in-out infinite}
+.stage .shot{position:relative;background:var(--photo);-webkit-mask:radial-gradient(ellipse 74% 70% at 50% 50%,#000 58%,transparent 100%);mask:radial-gradient(ellipse 74% 70% at 50% 50%,#000 58%,transparent 100%)}
+.stage .shot img{width:100%;aspect-ratio:4/5}
+.engr{position:absolute;left:49.3%;top:64.5%;transform:translate(-50%,-50%);white-space:pre;text-align:center;line-height:1.2;padding:.05em .1em;color:#fff;font-weight:500;letter-spacing:.01em;text-shadow:0 0 1px #fff,0 0 5px rgba(255,255,255,.85),0 0 13px rgba(190,225,255,.6),0 0 28px rgba(140,200,255,.35);pointer-events:none;mix-blend-mode:screen}
+.engr.ph{opacity:.55}
+.engr.on{animation:lighton .6s ease-out}
+.stage-tag{position:absolute;left:50%;bottom:.5%;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);background:rgba(0,0,0,.45);border:1px solid var(--line2);border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+/* gestalten + kaufen */
+.offer{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:var(--radius);padding:20px 18px 18px;display:grid;gap:18px;animation:fadeup .9s var(--ease) .42s both}
+.offer.shake{animation:shake .45s ease}
+.offer-top{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.offer-top .mono{color:var(--soft)}
+.incl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-ink);background:var(--green);border-radius:999px;padding:3px 9px;font-weight:500}
+.zoom{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:2/1;background:var(--photo);border:1px solid var(--line)}
+.zoom img{position:absolute;left:50%;top:50%;width:190%;max-width:none;transform:translate(-49.3%,-64.5%)}
+.zoom .engr{left:50%;top:50%}
+.zoom::after{content:"Nahansicht";position:absolute;left:10px;top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.field{display:grid;gap:8px;min-width:0}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.field label,.lbl{font-weight:700;font-size:15.5px}
+.cnt{font-family:var(--mono);font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.txt{display:block;width:100%;min-height:54px;padding:13px 16px;line-height:1.35;resize:none;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:18px;font-weight:500;transition:border-color .2s ease,box-shadow .2s ease}
+.txt::placeholder{color:var(--dim);font-weight:400}
+.txt:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(0,210,49,.16)}
+.sub{font-size:13px;color:var(--dim);line-height:1.4}
+.ideas{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ideas span{font-size:13px;color:var(--dim);margin-right:2px}
+.ideas button{font:inherit;font-size:13.5px;color:var(--soft);background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.ideas button:hover{color:var(--text);border-color:var(--line2)}
+.hint{font-size:13px;color:#FFB86B}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;margin:0;padding:0;min-width:0}
+.fonts legend{padding:0;margin-bottom:8px}
+.fopt{position:relative}
+.fopt input,.pack input{position:absolute;opacity:0;width:1px;height:1px}
+.fopt label{display:grid;place-items:center;gap:2px;min-height:64px;padding:8px 4px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg2);cursor:pointer;text-align:center;transition:border-color .2s ease,box-shadow .3s ease}
+.fopt label:hover{border-color:rgba(255,255,255,.3)}
+.fopt .s{font-size:21px;line-height:1.25;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.fopt small{font-size:12px;color:var(--soft);line-height:1.2}
+.f-rubik .s{font-family:"Rubik",sans-serif;font-weight:500}
+.f-satisfy .s{font-family:"Satisfy",cursive;font-size:24px}
+.f-shippori .s{font-family:"Shippori Mincho",serif;font-weight:500}
+.fopt input:checked+label{border-color:var(--green);box-shadow:0 10px 30px -18px rgba(0,210,49,.9)}
+.fopt input:checked+label .s{text-shadow:0 0 1px #fff,0 0 8px rgba(255,255,255,.6),0 0 18px rgba(170,215,255,.45)}
+.fopt input:focus-visible+label,.pack input:focus-visible+label{outline:3px solid var(--green);outline-offset:3px}
+.packs{display:grid;gap:14px;border:0;margin:0;padding:8px 0 0;min-width:0}
+.pack{position:relative}
+.pack label{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:72px;padding:15px 16px 13px;border-radius:18px;border:1.5px solid var(--line2);background:var(--bg2);cursor:pointer;transition:border-color .2s ease,box-shadow .3s ease}
+.pack label:hover{border-color:rgba(255,255,255,.3)}
+.pack .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;transition:border-color .2s ease}
+.pack .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pack .pt{display:grid;line-height:1.25;min-width:0}
+.pack .pt b{font-size:16.5px;font-weight:700}
+.pack .pt small{color:var(--soft);font-size:13.5px}
+.pack .pp{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pack .badge{position:absolute;top:-11px;left:14px;padding:3px 9px;border-radius:999px;font-family:var(--mono);font-size:11.5px;line-height:1.4;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#000}
+.pack input:checked+label{border-color:var(--green);box-shadow:0 14px 40px -22px rgba(0,210,49,.9)}
+.pack input:checked+label .radio{border-color:var(--green)}
+.pack input:checked+label .radio::after{transform:scale(1)}
+.cta{display:grid;gap:12px}
+.cta .btn{width:100%;min-height:60px;font-size:18.5px}
+.err{font-size:14px;color:#FFB86B;font-weight:500}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.perks li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--soft);line-height:1.4}
+.perks svg{flex:none;color:var(--green);margin-top:1px}
+.pay{display:flex;flex-wrap:wrap;gap:6px}
+.pay span{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;color:var(--soft);background:rgba(255,255,255,.03)}
+.fine{font-size:12.5px;color:var(--dim);line-height:1.45}
+.fine a{color:var(--dim)}
+
+.trust{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.trust ul{list-style:none;margin:0 auto;padding:0 20px;max-width:var(--wrap);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trust li{display:flex;align-items:center;gap:11px;padding:16px 6px;font-size:14px;font-weight:500;color:var(--soft);line-height:1.3}
+.trust svg{flex:none;color:var(--text)}
+
+/* laufband: beispielnamen in den drei schriften */
+.marq{overflow:hidden;padding:30px 0;display:grid;gap:10px;border-bottom:1px solid var(--line);user-select:none}
+.marq .row{display:flex;width:max-content;animation:marq 34s linear infinite}
+.marq .r2{animation-direction:reverse;animation-duration:44s}
+.marq .r1 span{display:inline-flex;align-items:center;gap:.4em;padding-right:.4em;font-weight:900;font-size:clamp(44px,8.6vw,100px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.38)}
+.marq .r1 .g{color:var(--green);-webkit-text-stroke:0}
+.marq .r1 i{display:inline-block;width:.22em;height:.22em;background:var(--green);border-radius:2px;transform:rotate(45deg)}
+.marq .r2 span{padding:0 .7em;font-size:clamp(26px,4.2vw,44px);line-height:1.3;white-space:nowrap;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.8),0 0 14px rgba(170,215,255,.45)}
+.marq .a{font-family:"Rubik",sans-serif;font-weight:500}
+.marq .b{font-family:"Satisfy",cursive}
+.marq .c{font-family:"Shippori Mincho",serif;font-weight:500}
+
+/* sektionen */
+section{padding:92px 0;position:relative}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:46em}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.sec-head h2,.split h2{font-size:clamp(2.15rem,6vw,3.9rem)}
+.sec-head p,.split p.txt-p{color:var(--soft);font-size:18px;max-width:36em}
+.split{display:grid;gap:34px;align-items:center}
+.split .txt-col{display:grid;gap:16px;align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:14.5px;padding:8px 14px;border-radius:999px;background:var(--bg3);border:1px solid var(--line);color:var(--soft)}
+.chips span.hi{color:var(--green-ink);background:var(--green);border-color:var(--green);font-weight:600}
+.pic{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.pic img{width:100%}
+.pic figcaption{padding:12px 16px;font-size:13px;color:var(--dim)}
+.cut{position:relative;border-radius:var(--radius);border:1px solid var(--line);background:radial-gradient(ellipse 70% 60% at 50% 45%,#2A2E35,#14161A 72%);padding:8% 8% 6%;display:grid;place-items:center}
+.cut img{width:100%;max-width:520px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.cut .duo{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%;width:100%}
+
+.steps{display:grid;gap:14px;counter-reset:st}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 20px;display:grid;gap:8px;align-content:start}
+.step .n{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--green)}
+.step b{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.step span{color:var(--soft);font-size:15px;line-height:1.45}
+.step .ex{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.step .ex em{font-style:normal;font-size:22px;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.8),0 0 12px rgba(170,215,255,.45)}
+
+/* technik + faq */
+.specs{display:grid;gap:22px;align-items:start}
+.spec-side{display:grid;gap:16px}
+.spec-list{margin:0;display:grid;border-top:1px solid rgba(255,255,255,.4)}
+.spec-list div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec-list dt{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.spec-list dd{margin:0}
+.faq{display:grid;gap:10px;max-width:860px}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:18px;transition:border-color .2s ease}
+details[open]{border-color:var(--line2)}
+summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;font-weight:700;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:24px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .25s ease}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details p{padding:0 22px 20px;color:var(--soft);max-width:44em}
+
+.final{text-align:center;padding:80px 0 110px;overflow:hidden;isolation:isolate}
+.final::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,rgba(170,215,255,.14),rgba(0,210,49,.08) 55%,transparent);animation:breathe 5s ease-in-out infinite}
+.final h2{font-size:clamp(2.6rem,8.5vw,6rem);line-height:.98}
+.final p{color:var(--soft);margin:20px auto 30px;max-width:30em}
+.final .btn{min-height:60px;font-size:18px;padding:0 30px}
+.final .fine{margin-top:18px}
+
+footer{background:#000;color:#A9ADA8;padding:56px 0 120px;font-size:14.5px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:28px}
+footer a{color:#C9CDC8}
+footer h4{margin:0 0 8px;color:var(--text);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.legal{border-top:1px solid var(--line);padding-top:22px;font-size:13px;color:var(--dim);display:grid;gap:8px}
+
+/* sticky leiste (handy) */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:12px;background:rgba(20,22,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:20px;padding:8px 8px 8px 12px;box-shadow:0 18px 50px rgba(0,0,0,.55);transform:translateY(150%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s linear .35s}
+.sticky.show{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.sticky img{width:26px;height:43px;object-fit:cover;border-radius:5px}
+.sticky .st{display:grid;line-height:1.2;margin-right:auto;min-width:0}
+.sticky b{font-size:15px}
+.sticky span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky .btn{min-height:48px;padding:0 18px;font-size:16px}
+
+/* einblenden beim scrollen (nur mit JS, nicht bei reduzierter Bewegung) */
+.rvjs .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rvjs .rv.in{opacity:1;transform:none}
+
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes lighton{0%{opacity:.15;filter:blur(1.5px)}35%{opacity:1;filter:none}50%{opacity:.6}100%{opacity:1}}
+@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sheen{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+@media (min-width:640px){
+  .trust ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .specs{grid-template-columns:1.4fr 1fr}
+  footer .wrap{grid-template-columns:2fr 1fr 1fr}
+  .legal{grid-column:1/-1}
+}
+@media (min-width:960px){
+  .hero{padding:52px 0 0}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"head stage" "body stage";column-gap:52px;row-gap:24px;align-items:start}
+  .hero-stage{align-self:start;position:sticky;top:90px;margin-top:10px}
+  .hero h1{font-size:clamp(3.4rem,5.2vw,4.6rem)}
+  .split{grid-template-columns:1fr 1fr;gap:64px}
+  .split.rev .txt-col{order:2}
+  .sticky{display:none}
+}
+@media (max-width:959px){ .nav{display:none} .site .btn{margin-left:auto} .stage{width:min(100%,430px)} }
+@media (max-width:639px){ .spec-list div{grid-template-columns:104px minmax(0,1fr);gap:12px} }
+@media (max-width:560px){ .seller{display:none} }
+@media (max-width:420px){
+  .site .wrap{gap:12px}
+  .logo{font-size:18px;gap:8px}
+  .site .btn.small{min-height:40px;padding:0 15px;font-size:14.5px}
+  .pack .pp{font-size:21px}
+  .pack label{padding:15px 13px 13px;gap:4px 11px}
+  .fopt .s{font-size:18px}
+  .f-satisfy .s{font-size:21px}
+}
+@media (max-width:359px){
+  .logo{font-size:16px}
+  .site .btn.small{padding:0 12px;font-size:13.5px}
+  .pack label{grid-template-columns:22px minmax(0,1fr);align-items:start}
+  .pack .pp{grid-column:2;margin-top:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<p class="bar mono"><b>Gravur inklusive</b> · Dein Name leuchtet mit · Ab 50&nbsp;€ versandkostenfrei</p>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <a class="home mono" href="/"><img src="/img/mark.png" width="512" height="512" alt="">eazygadgetz</a>
+      <a class="logo" href="#top" aria-label="Powerbank mit Gravur, zum Seitenanfang"><span class="pb" aria-hidden="true"></span>Powerbank mit Gravur</a>
+    </div>
+    <span class="seller mono">Verkauf durch GREENMNKY</span>
+    <nav class="nav" aria-label="Seitenbereiche">
+      <a href="/">Alle Gadgets</a>
+      <a href="#gestalten">Gestalten</a>
+      <a href="#kabel">Kabel</a>
+      <a href="#technik">Technik</a>
+      <a href="#faq">Fragen</a>
+    </nav>
+    <a class="btn small" href="#gestalten">Gestalten</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="hero-head">
+      <p class="deal"><span class="dot" aria-hidden="true"></span><span>Deine Gravur leuchtet</span></p>
+      <h1 id="h1"><span class="ln"><span>Power mit</span></span><span class="ln lt"><span class="lit">deinem Namen.</span></span></h1>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage" id="stage">
+        <div class="shot">
+          <img id="stageImg" src="img/front-900.webp" srcset="img/front-600.webp 600w, img/front-900.webp 900w, img/front-1800.webp 1800w" sizes="(min-width:960px) 460px, min(100vw, 430px)" width="900" height="1125" alt="Schwarze Powerbank von vorne, auf der Front leuchtet deine Gravur" fetchpriority="high">
+          <span class="engr ph" aria-hidden="true">Dein Name</span>
+        </div>
+        <span class="stage-tag" id="stageTag">Live-Vorschau</span>
+      </div>
+    </div>
+
+    <div class="hero-body">
+      <p class="lead">10.000&nbsp;mAh, die Kabel sind schon dran, und <strong>dein Text leuchtet auf der Front mit</strong>. Ein Geschenk, das es genau so nur einmal gibt.</p>
+
+      <form class="offer" id="gestalten" aria-label="Powerbank gestalten und bestellen" novalidate>
+        <div class="offer-top">
+          <span class="mono">Gestalte deine Powerbank</span>
+          <span class="incl">Gravur inklusive</span>
+        </div>
+
+        <div class="zoom" aria-hidden="true">
+          <img src="img/front-1800.webp" width="1800" height="2250" alt="" loading="lazy">
+          <span class="engr ph">Dein Name</span>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><label for="t1" id="l1">Dein Text</label><span class="cnt">bis zu 3 Zeilen</span></div>
+          <textarea class="txt" id="t1" rows="2" maxlength="60" placeholder="z. B. Lena" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="t1help"></textarea>
+          <p class="sub" id="t1help">Neue Zeile mit Enter. Schrift und Größe bleiben immer gleich, der Text sitzt mittig.</p>
+          <div class="ideas"><span>Ideen:</span><button type="button" data-idea="Papa">Papa</button><button type="button" data-idea="Lena|24.12.2026">Name + Datum</button><button type="button" data-idea="Team Müller">Team Müller</button><button type="button" data-idea="Frohe|Weihnachten">Frohe Weihnachten</button></div>
+          <p class="hint" id="charHint" role="status" hidden></p>
+        </div>
+
+        <fieldset class="fonts">
+          <legend class="lbl">Schrift</legend>
+          <div class="fopt f-rubik"><input type="radio" name="font" id="fr" value="rubik" checked><label for="fr"><span class="s">Lena</span><small>Modern</small></label></div>
+          <div class="fopt f-satisfy"><input type="radio" name="font" id="fs" value="satisfy"><label for="fs"><span class="s">Lena</span><small>Schreibschrift</small></label></div>
+          <div class="fopt f-shippori"><input type="radio" name="font" id="fm" value="shippori"><label for="fm"><span class="s">Lena</span><small>Klassisch</small></label></div>
+        </fieldset>
+
+        <fieldset class="packs">
+          <legend class="sr">Anzahl wählen</legend>
+          <div class="pack">
+            <input type="radio" name="pack" id="p1" value="1" checked>
+            <label for="p1">
+              <span class="radio" aria-hidden="true"></span>
+              <span class="pt"><b>1 Powerbank</b><small>mit deiner Gravur</small></span>
+              <span class="pp" data-p="1">39,95&nbsp;€</span>
+            </label>
+          </div>
+          <div class="pack">
+            <input type="radio" name="pack" id="p2" value="2">
+            <label for="p2">
+              <span class="badge">Doppelt verschenken</span>
+              <span class="radio" aria-hidden="true"></span>
+              <span class="pt"><b>2 Powerbanks</b><small>2 Namen · versandkostenfrei</small></span>
+              <span class="pp" data-p="2">79,90&nbsp;€</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="f2" hidden>
+          <div class="field-top"><label for="t2">Text für Powerbank 2</label><span class="cnt">leer = gleicher Text</span></div>
+          <textarea class="txt" id="t2" rows="2" maxlength="60" placeholder="z. B. Max" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+        </div>
+
+        <div class="cta">
+          <a class="btn buy" id="buy" href="#gestalten">
+            <span id="buyLabel">Mit Gravur bestellen · 39,95&nbsp;€</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="err" id="err" role="alert" hidden>Bitte gib zuerst deinen Text für die Gravur ein.</p>
+          <ul class="perks">
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Gravur inklusive, kein Aufpreis</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Wir gravieren selbst und schicken schnell los</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span id="shipLine">Versand mit DHL für 3,30&nbsp;€, ab 50&nbsp;€ kostenlos</span></li>
+          </ul>
+          <div class="pay" aria-label="Zahlungsarten"><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span><span>Klarna</span><span>Kreditkarte</span></div>
+          <p class="fine">Alle Preise inkl. MwSt. Bitte prüf deinen Text genau: Wir gravieren ihn genau so, wie du ihn eingibst. Die Vorschau zeigt Schrift, Größe und Position, die echte Gravur kann leicht anders wirken. Weiter zur sicheren Kasse von GREENMNKY.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="trust">
+    <ul>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2.5 7.5h19V12h-19zM12 21V7.5M12 7.5H8a2.5 2.5 0 110-5c3 0 4 5 4 5zm0 0h4a2.5 2.5 0 100-5c-3 0-4 5-4 5z"/></svg>Gravur inklusive</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 00-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4a6.5 6.5 0 00-4-11.6z"/></svg>LED-Gravur, die leuchtet</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Versand mit DHL aus Deutschland</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>Sicher bezahlen bei GREENMNKY</li>
+    </ul>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="row r1"><span>Dein Name <i></i> <span class="g">leuchtet</span> <i></i> Kabel dran <i></i> 10.000 mAh <i></i></span><span>Dein Name <i></i> <span class="g">leuchtet</span> <i></i> Kabel dran <i></i> 10.000 mAh <i></i></span></div>
+  <div class="row r2"><span class="a">Papa</span><span class="b">Lena</span><span class="c">Team Müller</span><span class="a">J. &amp; M.</span><span class="b">Oma</span><span class="c">Für dich</span><span class="a">Max</span><span class="b">Best Friends</span><span class="a">Papa</span><span class="b">Lena</span><span class="c">Team Müller</span><span class="a">J. &amp; M.</span><span class="b">Oma</span><span class="c">Für dich</span><span class="a">Max</span><span class="b">Best Friends</span></div>
+</div>
+
+<section id="leuchtet">
+  <div class="wrap split">
+    <figure class="pic rv"><img src="img/yours.webp" width="1000" height="1000" alt="Powerbank in der Hand, auf der Front leuchtet die Gravur YOURS" loading="lazy"><figcaption>Beispiel: So leuchtet die Gravur auf der Front.</figcaption></figure>
+    <div class="txt-col rv" style="--d:.1s">
+      <p class="kicker">LED-Gravur</p>
+      <h2>Dein Text <span class="lit">leuchtet mit.</span></h2>
+      <p class="txt-p">Wir gravieren deinen Text mittig auf die Front, und die LED-Gravur leuchtet mit. Aus einer Powerbank wird so ein Teil, das es genau so nur einmal gibt.</p>
+      <div class="chips"><span class="hi">Bis zu 3 Zeilen</span><span>Name, Datum oder kurzer Spruch</span><span>3 Schriften</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kabel" style="padding-top:20px">
+  <div class="wrap split rev">
+    <div class="cut rv"><div class="duo"><img src="img/cables.webp" width="1000" height="932" alt="Powerbank mit herausgezogenen integrierten Kabeln" loading="lazy"><img src="img/back.webp" width="604" height="900" alt="Rückseite der Powerbank mit eingeklickten Kabeln" loading="lazy"></div></div>
+    <div class="txt-col rv" style="--d:.1s">
+      <p class="kicker">Kabel integriert</p>
+      <h2>Kabel vergessen? Geht nicht mehr.</h2>
+      <p class="txt-p">Die Kabel stecken direkt in der Powerbank. Rausklappen, einstecken, laden. Für iPhone mit Lightning oder USB-C, für Android und Kopfhörer. Für dein eigenes Kabel gibt es zusätzlich Anschlüsse.</p>
+      <div class="chips"><span class="hi">USB-C</span><span class="hi">Lightning</span><span>USB</span><span>Akkuanzeige in %</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="so-gehts" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="kicker">So einfach geht’s</p><h2>In einer Minute gestaltet.</h2></div>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><b>Text eintippen</b><span>Name, Datum oder ein kurzer Spruch, bis zu 3 Zeilen. Oben siehst du sofort, wie er leuchtet.</span></div>
+      <div class="step rv" style="--d:.08s"><span class="n">02</span><b>Schrift wählen</b><span>Modern, Schreibschrift oder klassisch.</span><span class="ex"><em style="font-family:'Rubik',sans-serif;font-weight:500">Lena</em><em style="font-family:'Satisfy',cursive">Lena</em><em style="font-family:'Shippori Mincho',serif;font-weight:500">Lena</em></span></div>
+      <div class="step rv" style="--d:.16s"><span class="n">03</span><b>Wir gravieren</b><span>Wir gravieren deine Powerbank und schicken sie schnell mit DHL zu dir.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="geschenk" style="padding-top:20px">
+  <div class="wrap split">
+    <figure class="pic rv"><img src="img/go.webp" width="1000" height="1000" alt="Powerbank mit leuchtender Gravur YOURS lädt ein iPhone über das integrierte Kabel" loading="lazy"></figure>
+    <div class="txt-col rv" style="--d:.1s">
+      <p class="kicker">Geschenkidee</p>
+      <h2>Eine Powerbank hat jeder. Aber nicht mit seinem Namen.</h2>
+      <p class="txt-p">Für Papa, die beste Freundin, die Kollegen oder das ganze Team. Mit Namen drauf wird aus Technik ein persönliches Geschenk, das jeden Tag mit dabei ist.</p>
+      <div class="chips"><span>Weihnachten</span><span>Geburtstag</span><span>Wichteln</span><span>Abschluss</span><span>Team-Geschenk</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="technik" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="kicker">Technik</p><h2>Klein, stark, alles dran.</h2></div>
+    <div class="specs">
+      <dl class="spec-list rv">
+        <div><dt>Kapazität</dt><dd>10.000&nbsp;mAh</dd></div>
+        <div><dt>Leistung</dt><dd>Schnellladen mit bis zu 22,5&nbsp;W</dd></div>
+        <div><dt>Kabel</dt><dd>Integriert: USB-C, Lightning und USB</dd></div>
+        <div><dt>Anschlüsse</dt><dd>Zusätzlich USB-C und USB-A für eigene Kabel</dd></div>
+        <div><dt>Aufladen</dt><dd>Per USB-C (5&nbsp;V/3&nbsp;A oder 9&nbsp;V/2&nbsp;A)</dd></div>
+        <div><dt>Anzeige</dt><dd>Digitale Akkuanzeige in Prozent</dd></div>
+        <div><dt>Gravur</dt><dd>LED-Gravur, bis zu 3 Zeilen, 3 Schriften, immer mittig</dd></div>
+        <div><dt>Material</dt><dd>Gehäuse mit 20&nbsp;% recyceltem Material</dd></div>
+      </dl>
+      <div class="spec-side rv" style="--d:.1s">
+        <div class="cut"><img src="img/front.webp" width="1000" height="780" alt="Powerbank von vorne mit Akkuanzeige 100 %" loading="lazy"></div>
+        <div class="cut" style="padding:6% 8%"><img src="img/ports.webp" width="900" height="297" alt="Anschlüsse der Powerbank: USB-C und USB-A" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="kicker">Fragen</p><h2>Gut zu wissen.</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Wie schnell ist meine Powerbank da?</summary><p>Wir gravieren deine Powerbank selbst und schicken sie schnell mit DHL los.</p></details>
+      <details class="rv"><summary>Welche Zeichen kann ich gravieren lassen?</summary><p>Buchstaben (auch Ä, Ö, Ü und ß), Zahlen und einfache Zeichen wie Punkt, Komma, Bindestrich, &amp; und !. Du hast bis zu 3 Zeilen. Die Schrift ist immer gleich groß, deshalb passen je nach Schrift etwa 12 bis 15 Zeichen in eine Zeile. Ist eine Zeile voll, geht es mit Enter in der nächsten weiter. Emojis gehen leider nicht.</p></details>
+      <details class="rv"><summary>Sieht die Gravur aus wie in der Vorschau?</summary><p>Ja, so gut es auf einem Bildschirm geht: Schrift, Größe und Position sind fest, dein Text sitzt immer mittig auf der Front. Auf der echten Powerbank kann er durch Licht und Material leicht anders wirken.</p></details>
+      <details class="rv"><summary>Leuchtet die Gravur wirklich?</summary><p>Ja. Es ist eine LED-Gravur, dein Text leuchtet mit.</p></details>
+      <details class="rv"><summary>Kann ich zwei Powerbanks mit verschiedenen Namen bestellen?</summary><p>Klar. Wähl oben „2 Powerbanks“ und gib für jede einen eigenen Text ein. Ab 50&nbsp;€ ist der Versand kostenlos.</p></details>
+      <details class="rv"><summary>Passt das zu meinem Handy?</summary><p>Die eingebauten Kabel haben USB-C und Lightning. Damit lädst du iPhones und fast alle Android-Handys, Kopfhörer und mehr. Über die zusätzlichen Anschlüsse geht auch dein eigenes Kabel.</p></details>
+      <details class="rv"><summary>Wie lade ich die Powerbank selbst auf?</summary><p>Über USB-C. Die Anzeige zeigt dir den Akkustand in Prozent.</p></details>
+      <details class="rv"><summary>Wer verkauft die Powerbank?</summary><p>Die GREENMNKY GmbH aus Kleinostheim. Du bezahlst sicher an der Kasse von GREENMNKY, zum Beispiel mit PayPal, Apple Pay oder Klarna.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Mach sie zu <span class="lit">deiner.</span></h2>
+    <p class="rv" style="--d:.08s">Tipp deinen Namen ein und sieh sofort, wie er leuchtet.</p>
+    <a class="btn buy rv" style="--d:.14s" href="#gestalten">Jetzt gestalten <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="fine">39,95&nbsp;€ inklusive Gravur · Verkauf durch GREENMNKY</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Verkauf und Versand</h4>
+      <p>GREENMNKY GmbH · Lindigstraße 1 · 63801 Kleinostheim<br>Telefon +49 6021 43 76 84 0 · b2csupport@greenmnky.de</p>
+      <p style="margin-top:10px"><a href="/">Alle Gadgets bei eazygadgetz</a> · <a href="/blink-n-bass/">Blink ’n’ Bass</a> · <a href="/phototag/">PhotoTag</a> · <a href="/magnethalter/">Magnethalter</a></p>
+    </div>
+    <div>
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="https://greenmnky.de/policies/terms-of-service">AGB</a></li>
+        <li><a href="https://greenmnky.de/policies/refund-policy">Widerrufsrecht</a></li>
+        <li><a href="https://greenmnky.de/policies/shipping-policy">Versand und Zahlung</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Produktsicherheit</h4>
+      <p>Verantwortlicher Wirtschaftsakteur in der EU: GREENMNKY GmbH, Lindigstraße 1, 63801 Kleinostheim, <a href="mailto:b2csupport@greenmnky.de">b2csupport@greenmnky.de</a>. Weitere Angaben findest du auf dem Produkt bzw. der Verpackung oder in der beiliegenden Anleitung.</p>
+    </div>
+    <div class="legal">
+      <p>Hinweis: Die Powerbank hat einen fest eingebauten Akku. Nicht öffnen, nicht ins Feuer werfen und keiner starken Hitze aussetzen. Elektrogeräte und Akkus gehören nicht in den Hausmüll, sondern zu einer Sammelstelle.</p>
+      <p>Bilder: Produktfotos von GREENMNKY. Die Ansicht von vorne mit der Live-Vorschau wurde mit KI aus unseren Produktfotos erstellt, damit dein Text genau mittig darauf erscheinen kann. Bei den Fotos mit Hand wurden Text und Beispiel-Logo digital entfernt und die Beispiel-Gravur „YOURS“ digital eingesetzt.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <img src="img/thumb.webp" width="120" height="179" alt="">
+  <div class="st"><b>Powerbank mit Gravur</b><span id="stickySub">39,95&nbsp;€ · Gravur inklusive</span></div>
+  <a class="btn" id="stickyBtn" href="#gestalten" tabindex="-1">Gestalten</a>
+</div>
+
+<script>
+(function(){
+  var CFG={
+    VARIANT:"54122953277708",       /* Powerbank 10.000 mAh mit integrierten Kabeln – gravierbar, SKU ZB.PB.10k_2 */
+    PRICE:39.95, SHIP:3.30, FREE:50,
+    /* Gravurfeld wie im Kickflip-Gestalter auf greenmnky.de: Text immer mittig, Schriftgröße immer gleich (nichts wird kleiner oder größer).
+       Maße relativ zur Bildbreite der Frontansicht: Schrift 4,8 %, Feldbreite 35,4 % (wie Kickflip-Standard), max. 3 Zeilen */
+    FS:.048, BOXW:.354, LINES:3, LH:1.2,
+    /* steht in jeder Bestellung, damit die Gravur weiß: nicht skalieren, nicht verschieben */
+    SIZE:"Standard, mittig",
+    /* gleiche Schriftnamen wie im Kickflip-Gestalter, damit die Gravur weiß, was gemeint ist */
+    FONTS:{
+      rubik:{name:"Rubik",css:'"Rubik",sans-serif',w:500},
+      satisfy:{name:"Satisfy",css:'"Satisfy",cursive',w:400},
+      shippori:{name:"Shippori Mincho",css:'"Shippori Mincho",serif',w:500}
+    }
+  };
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $=function(id){return document.getElementById(id)};
+  var all=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var eur=function(n){return n.toFixed(2).replace(".",",")+" €"};
+
+  var UTM=(function(){
+    /* UTMs aus dem eingehenden Link (Insta/TikTok/Ads) an den Checkout durchreichen, sonst Default */
+    var o=new URLSearchParams(),has=false;
+    try{var q=new URLSearchParams(location.search);
+      ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ref","fbclid","ttclid","gclid"].forEach(function(k){var v=q.get(k);if(v){o.set(k,v);has=true;}});}catch(e){}
+    if(!has){o.set("utm_source","eazygadgetz");o.set("utm_medium","landingpage");o.set("utm_campaign","gravur-powerbank");}
+    /* Herkunft zusätzlich als Bestell-Attribute: steht in jeder Bestellung, auch ohne Cookie-Zustimmung im Shop */
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){var v=o.get(k);if(v)o.set("attributes["+k+"]",v.slice(0,100));});
+    o.set("attributes[landingpage]",location.pathname);
+    return o.toString();
+  })();
+
+  /* Gravurtext als Zeileneigenschaften in den Warenkorb-Link (Shopify: Base64-URL-kodiertes JSON im Parameter properties) */
+  function b64u(s){
+    var bin="";
+    try{var b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);}
+    catch(e){bin=unescape(encodeURIComponent(s));}
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+
+  var t1=$("t1"),t2=$("t2"),buy=$("buy");
+  var state={qty:1,font:"rubik",active:1};
+  var stageImg=$("stageImg"),zoom=document.querySelector(".zoom");
+  var engr=[
+    {el:document.querySelector(".stage .engr"),ref:stageImg,z:1},
+    {el:document.querySelector(".zoom .engr"),ref:zoom,z:1.9}
+  ];
+
+  /* Zeilen eines Feldes (leere Zeilen fallen weg) */
+  function rows(n){return (n===2?t2:t1).value.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+  function shownRows(){return state.active===2?(rows(2).length?rows(2):rows(1)):rows(1)}
+
+  /* Passt der Text ins Gravurfeld? Breite jeder Zeile in „em“ messen (Canvas, gleiche Schrift wie die Vorschau) */
+  var cv=document.createElement("canvas").getContext("2d"),MAXEM=CFG.BOXW/CFG.FS;
+  function em(line,f){cv.font=f.w+" 100px "+f.css;return cv.measureText(line).width/100}
+  function check(v,key){
+    var L=v.split("\n"),f=CFG.FONTS[key];
+    if(L.length>CFG.LINES)return "lines";
+    for(var i=0;i<L.length;i++){if(em(L[i].trim(),f)>MAXEM)return "wide"}
+    return "";
+  }
+  function fieldsOk(){return !check(t1.value,state.font)&&(state.qty!==2||!check(t2.value,state.font))}
+
+  var hintT=0;
+  function hint(msg){var h=$("charHint");h.textContent=msg;h.hidden=false;clearTimeout(hintT);hintT=setTimeout(function(){h.hidden=true},4000)}
+
+  /* nur Zeichen, die sich gravieren lassen; Zeilenumbruch ist erlaubt */
+  var BAD=/[^0-9A-Za-zÀ-ÖØ-öø-ÿ .,&'!?:\/()+#\-\n]/g;
+  var good={t1:"",t2:""};
+  function onInput(inp){
+    var v=inp.value,c=v.replace(/\r/g,"").replace(/[’‘`´]/g,"'").replace(/[–—]/g,"-"),d=c.replace(BAD,"");
+    if(d!==c)hint("Emojis und Sonderzeichen gehen leider nicht.");
+    var r=check(d,state.font),pos=inp.selectionStart||0;
+    if(r){
+      var back=good[inp.id],delta=v.length-back.length;
+      inp.value=back;try{var np=Math.max(0,pos-delta);inp.setSelectionRange(np,np)}catch(e){}
+      hint(r==="lines"?"Mehr als 3 Zeilen gehen leider nicht.":"Die Zeile ist voll. Mit Enter geht’s in der nächsten Zeile weiter.");
+    }else{
+      if(d!==v){inp.value=d;try{var p2=Math.max(0,pos-(v.length-d.length));inp.setSelectionRange(p2,p2)}catch(e){}}
+      good[inp.id]=d;
+    }
+    inp.rows=Math.min(CFG.LINES,Math.max(2,inp.value.split("\n").length));
+  }
+
+  function sizes(){
+    engr.forEach(function(o){
+      var w=o.ref.offsetWidth*o.z;if(!w)return;
+      o.el.style.fontSize=(w*CFG.FS).toFixed(2)+"px";   /* fest, egal wie lang der Text ist */
+      o.el.style.lineHeight=CFG.LH;
+    });
+  }
+
+  var last="";
+  function render(){
+    var r=shownRows(),f=CFG.FONTS[state.font],show=r.length?r.join("\n"):"Dein Name";
+    engr.forEach(function(o){
+      o.el.textContent=show;o.el.style.fontFamily=f.css;o.el.style.fontWeight=f.w;
+      o.el.classList.toggle("ph",!r.length);
+    });
+    if(show+state.font!==last&&!reduce){engr.forEach(function(o){o.el.classList.remove("on");void o.el.offsetWidth;o.el.classList.add("on")});}
+    last=show+state.font;
+    var sample=r[0]||"Lena";all(".fopt .s").forEach(function(s){s.textContent=sample});
+    $("stageTag").textContent=state.qty===2?"Vorschau · Powerbank "+state.active:"Live-Vorschau";
+    var ok=rows(1).length&&fieldsOk();
+    buy.href=ok?url():"#gestalten";
+    if(ok)$("err").hidden=true;
+    else if(rows(1).length&&!fieldsOk()){$("err").textContent="In dieser Schrift ist eine Zeile zu lang. Kürz sie oder nimm eine andere Schrift.";$("err").hidden=false}
+    sizes();
+  }
+
+  function url(){
+    var p={},f=CFG.FONTS[state.font].name,a=rows(1);
+    if(state.qty===1){a.forEach(function(x,i){p["Gravur Zeile "+(i+1)]=x})}
+    else{
+      var b=rows(2);if(!b.length)b=a;
+      a.forEach(function(x,i){p["Powerbank 1, Zeile "+(i+1)]=x});
+      b.forEach(function(x,i){p["Powerbank 2, Zeile "+(i+1)]=x});
+    }
+    p["Schriftart"]=f;
+    p["Größe"]=CFG.SIZE;
+    p["_quelle"]="eazygadgetz"+location.pathname;   /* mit _ = an der Kasse unsichtbar, in der Bestellung sichtbar */
+    return "https://greenmnky.de/cart/"+CFG.VARIANT+":"+state.qty+"?properties="+b64u(JSON.stringify(p))+"&"+UTM;
+  }
+
+  function update(){
+    var t=Math.round(CFG.PRICE*state.qty*100)/100;
+    $("buyLabel").textContent="Mit Gravur bestellen · "+eur(t);
+    $("stickySub").textContent=(state.qty===2?"2 Stück · ":"")+eur(t)+" · Gravur inklusive";
+    $("shipLine").textContent=t>=CFG.FREE?"Versand mit DHL kostenlos":"Versand mit DHL für "+eur(CFG.SHIP)+", ab "+CFG.FREE+" € kostenlos";
+    $("f2").hidden=state.qty!==2;
+    if(state.qty!==2)state.active=1;
+    render();
+  }
+
+  function go(e){
+    if(rows(1).length&&fieldsOk()){
+      /* Klick auf den Link: der Browser folgt dem href (wird bei jeder Eingabe aktualisiert) */
+      buy.href=url();
+      return;
+    }
+    if(e)e.preventDefault();
+    var er=$("err");
+    er.textContent=rows(1).length?"In dieser Schrift ist eine Zeile zu lang. Kürz sie oder nimm eine andere Schrift.":"Bitte gib zuerst deinen Text für die Gravur ein.";
+    er.hidden=false;
+    var form=$("gestalten");form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake");
+    t1.focus({preventScroll:true});
+    t1.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});
+  }
+
+  [t1,t2].forEach(function(inp,i){
+    inp.addEventListener("input",function(){onInput(inp);state.active=i+1;render()});
+    inp.addEventListener("focus",function(){state.active=i+1;render()});
+  });
+  all("[data-idea]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var inp=(state.qty===2&&state.active===2)?t2:t1,v=b.getAttribute("data-idea").replace(/\|/g,"\n");
+      if(check(v,state.font)){hint("Das passt in dieser Schrift nicht ganz.");return}
+      inp.value=v;good[inp.id]=v;inp.rows=Math.min(CFG.LINES,Math.max(2,v.split("\n").length));render();
+    });
+  });
+  all('input[name="font"]').forEach(function(r){r.addEventListener("change",function(){state.font=this.value;render()})});
+  all('input[name="pack"]').forEach(function(r){r.addEventListener("change",function(){state.qty=parseInt(this.value,10);update()})});
+  buy.addEventListener("click",go);
+  $("gestalten").addEventListener("submit",function(e){e.preventDefault()});
+
+  var rz=0;window.addEventListener("resize",function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(sizes)});
+  if(document.fonts){document.fonts.ready.then(render);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",render);
+    ["500 20px Rubik","400 20px Satisfy","500 20px 'Shippori Mincho'"].forEach(function(f){try{document.fonts.load(f)}catch(e){}});}
+  if(stageImg.complete)sizes();else stageImg.addEventListener("load",sizes);
+  update();
+
+  /* einblenden */
+  if("IntersectionObserver" in window&&!reduce){
+    document.documentElement.classList.add("rvjs");
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target)});
+    },{rootMargin:"0px 0px -8% 0px",threshold:.12});
+    all(".rv").forEach(function(el){io.observe(el)});
+  }
+
+  /* Leiste unten, sobald der Bestell-Button aus dem Bild ist */
+  var sticky=$("sticky");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      var e=entries[0],past=!e.isIntersecting&&e.boundingClientRect.top<0;
+      sticky.classList.toggle("show",past);
+      sticky.setAttribute("aria-hidden",String(!past));
+      $("stickyBtn").tabIndex=past?0:-1;
+    }).observe(buy);
+  }
+})();
+</script>
+<script src="/consent.js?v=2" defer></script>
+</body>
+</html>
