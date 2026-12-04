@@ -755,7 +755,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     $("stickySub").textContent=(state.qty>1?state.qty+" Stück · ":NAME[c]+" · ")+eur(total);
     var picked=state.colors.slice(0,state.qty), back=picked.filter(function(x){return BACK[x]});
     $("stockNote").classList.toggle("back",back.length>0);
-    if(back.length){ $("stockNote").textContent=NAME[back[0]]+" ist wieder auf Lager. Die neue Lieferung ist klein."; $("stockNote").hidden=false; }
+    if(back.length){ $("stockNote").textContent=NAME[back[0]]+" ist wieder auf Lager."; $("stockNote").hidden=false; }
     else { $("stockNote").textContent="Kleine Auflage: Rosé gibt es nur noch in begrenzter Stückzahl."; $("stockNote").hidden=!picked.some(function(x){return x==="rose"}); }
     var out=!!OUT[c];
     document.body.classList.toggle("notify-mode",out);
