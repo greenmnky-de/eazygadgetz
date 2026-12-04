@@ -21,7 +21,7 @@ def crumbs(name,path):
 pt=B+"/phototag/"
 pt_desc="Bluetooth-Tracker mit Farb-E-Ink-Display: zeigt dein eigenes Foto und auf Knopfdruck deine Kontaktkarte. Wiederfinden über Apple „Wo ist?“ (ab iOS 14) oder Google Find Hub (ab Android 11), Signalton bis 90 dB, Knopfzelle CR2032 bis zu 10 Monate, Aluminium, IP65, 15 g."
 # Ausverkaufte Farben (gleich halten mit OUT in phototag/index.html)
-OUT_PT={"Orange":"https://schema.org/OutOfStock"}
+OUT_PT={}  # z. B. {"Orange":"https://schema.org/OutOfStock"}
 VAR=[("Schwarz","WA.PT.B","6980145640009","var-black.webp"),("Rosé","WA.PT.RG","6980145640955","var-rose.webp"),("Orange","WA.PT.O","6980145640993","var-orange.webp")]
 PG={"@context":"https://schema.org","@graph":[ORG,
   {"@type":"ProductGroup","@id":pt+"#product","name":"PhotoTag – Tracker mit Foto-Display für iPhone & Android","description":pt_desc,"url":pt,
